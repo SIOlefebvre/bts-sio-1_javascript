@@ -3,11 +3,11 @@
   // Lorsque l'API Alwaysdata est activée, le serveur calcule lui-même les résultats.
   // Thème, question, choix A à C, clé, explication, instructions éventuelles, quatrième choix éventuel.
   const data = [
-    ["Types","25","Chaîne de caractères (string)","Entier (integer)","Booléen (boolean)","B","25 est un nombre entier écrit sans guillemets.","","Réel (real)"],
-    ["Types","\"25\"","Chaîne de caractères (string)","Entier (integer)","Réel (real)","A","Les guillemets indiquent que les deux chiffres sont du texte.","","Booléen (boolean)"],
-    ["Types","true (vrai) ou false (faux)","Entier (integer)","Chaîne de caractères (string)","Booléen (boolean)","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.","","Réel (real)"],
-    ["Types","12,5","Entier (integer)","Chaîne de caractères (string)","Réel (real)","C","12,5 a une partie décimale non nulle. On utilise ici le type réel (real). En JavaScript, 12.5 et 25 sont tous les deux de type number.","","Booléen (boolean)"],
-    ["Types","\"0042\"","Entier (integer)","Réel (real)","Chaîne de caractères (string)","C","Les guillemets permettent de conserver le code du badge tel quel, avec les deux zéros au début.","","Booléen (boolean)"],
+    ["Types","25","Chaîne de caractères (string / str)","Entier (integer / int)","Booléen (boolean / bool)","B","25 est un nombre entier écrit sans guillemets.","","Réel (real / float)"],
+    ["Types","\"25\"","Chaîne de caractères (string / str)","Entier (integer / int)","Réel (real / float)","A","Les guillemets indiquent que les deux chiffres sont du texte.","","Booléen (boolean / bool)"],
+    ["Types","true (vrai) ou false (faux)","Entier (integer / int)","Chaîne de caractères (string / str)","Booléen (boolean / bool)","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.","","Réel (real / float)"],
+    ["Types","12,5","Entier (integer / int)","Chaîne de caractères (string / str)","Réel (real / float)","C","12,5 a une partie décimale non nulle. On utilise ici le type réel (real / float). En JavaScript, 12.5 et 25 sont tous les deux de type number.","","Booléen (boolean / bool)"],
+    ["Types","\"0042\"","Entier (integer / int)","Réel (real / float)","Chaîne de caractères (string / str)","C","Les guillemets permettent de conserver le code du badge tel quel, avec les deux zéros au début.","","Booléen (boolean / bool)"],
     ["Variables","Comment appelle-t-on l’opération qui consiste à donner une valeur à une variable ?","Une comparaison","Une affectation","Une déclaration de type","B","Une affectation enregistre une valeur dans une variable. Une comparaison produit un résultat vrai ou faux.",""],
     ["Variables","Le signe = se lit ici « reçoit ». On calcule d’abord ce qui est à droite du signe, puis on range le résultat dans la variable à gauche.\nQue vaut stock après ces deux instructions ?","3","12","9","C","On utilise la valeur actuelle de stock, soit 12. On calcule 12 − 3 puis on enregistre 9 dans stock.","stock = 12\nstock = stock - 3"],
     ["Variables","Chaque billet coûte 8 €. Le symbole * indique une multiplication. Que vaut total à la fin de ces instructions ?","24","32","4","A","Le calcul de total utilise la quantité 3. Modifier ensuite la quantité ne relance pas le calcul.","quantite = 3\ntotal = 8 * quantite\nquantite = 4"],
@@ -94,9 +94,9 @@ function downloadReport(report){
     for (const section of ['start','quiz','result']) $(section).classList.toggle('hidden', section !== id);
     window.scrollTo({top:0,behavior:'instant'});
   }
-  const types=['Entier (integer)','Réel (real)','Chaîne de caractères (string)','Booléen (boolean)'];
+  const types=['Entier (integer / int)','Réel (real / float)','Chaîne de caractères (string / str)','Booléen (boolean / bool)'];
   function matchTypes(){
-    $('question').textContent='Associez chaque valeur à son type. Un même type peut servir plusieurs fois.';
+    $('question').textContent='Associez chaque valeur à son type en algorithmique. Un type peut servir plusieurs fois. Les termes entre parenthèses varient selon les langages.';
     data.slice(0,5).forEach((row,i)=>{
       const id='q0'+(i+1);
       const label=document.createElement('label');
