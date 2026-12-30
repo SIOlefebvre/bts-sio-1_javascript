@@ -34,6 +34,16 @@
       parent.append(code);
     }
   }
+function downloadReport(report){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=report.diagnostic+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
   function review(table){
     const panel=document.createElement('details');
     panel.style.marginTop='1rem';
@@ -67,7 +77,7 @@
   let current = 0, name = '', busy = false;
   $('mode').textContent = api
     ? 'Mode avec suivi enseignant : vos réponses seront transmises au serveur après confirmation.'
-    : 'Mode découverte : aucun nom ni aucune réponse ne sont envoyés. Le suivi enseignant sera activé après configuration du serveur.';
+    : 'Mode découverte : aucun nom ni aucune réponse ne sont envoyés. Vous pourrez télécharger votre bilan à la fin.';
   $('identity').classList.toggle('hidden', !api);
   function show(id) {
     for (const section of ['start','quiz','result']) $(section).classList.toggle('hidden', section !== id);
@@ -144,7 +154,19 @@
       const table=document.createElement('table');table.className='report';
       const h=document.createElement('tr');for(const t of ['Notion','Réponses justes']){const th=document.createElement('th');th.textContent=t;h.append(th);}table.append(h);
       Object.keys(max).forEach(cat=>{const tr=document.createElement('tr');for(const s of [cat,scores[cat]+' / '+max[cat]]){const td=document.createElement('td');td.textContent=s;tr.append(td);}table.append(tr);});
-      review(table);show('result');return;
+      review(table);
+      const save=document.createElement('button');
+      save.textContent='Télécharger mon bilan JSON';
+      save.style.marginTop='1rem';
+      save.onclick=()=>downloadReport({diagnostic:'diagnostic-1',total,max:20,scores,bareme:max,reponses:data.map((d,i)=>{
+        const value=answers['q'+String(i+1).padStart(2,'0')]||'NSP';
+        return {notion:d[0],question:d[1],valeur:value==='NSP'?null:value==='D'?d[8]:d[2+choices.indexOf(value)],juste:value===d[5]};
+      })});
+      const hint=document.createElement('p');
+      hint.className='muted';
+      hint.textContent='Pour conserver ce premier bilan avant de poursuivre, téléchargez-le ici. Le fichier ne contient pas votre nom. Si votre enseignant vous le demande, renommez-le avec votre nom.';
+      $('details').append(hint,save);
+      show('result');return;
     }
     if(busy || !confirm('Envoyer vos réponses à l’enseignant ?'))return;
     busy=true;$('next').disabled=true;
