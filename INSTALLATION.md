@@ -17,8 +17,8 @@ Dans la session SSH, choisir un dossier neuf en dehors de www. Les commandes sui
 ```sh
 umask 077
 mkdir "$HOME/suivi-sio" && cd "$HOME/suivi-sio" && \
-curl -fsSLo qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/79d515c33aca0a3bb975a69b87f24a5568e79393/suivi/qcm.py' && \
-curl -fsSLo test_qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/79d515c33aca0a3bb975a69b87f24a5568e79393/suivi/test_qcm.py' && \
+curl -fsSLo qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/e879809fdd2774277717c520d245d1e1b4896b41/suivi/qcm.py' && \
+curl -fsSLo test_qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/e879809fdd2774277717c520d245d1e1b4896b41/suivi/test_qcm.py' && \
 python3 --version && python3 test_qcm.py && python3 qcm.py
 ```
 
