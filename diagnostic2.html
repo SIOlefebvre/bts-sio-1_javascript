@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostic 2 · Lire et comprendre un programme — BTS SIO</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}.hero{padding:18px 0}.hero h1{font-size:clamp(1.45rem,4vw,2rem)}
+main.wrap{max-width:900px}pre{overflow-wrap:anywhere;line-height:1.55;border-left:4px solid #327a68}
+select,.num{font:inherit;padding:7px;max-width:100%;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white}
+.num{width:7rem}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}summary{cursor:pointer;font-weight:650;color:#214c67}
+details{padding:10px 0;border-bottom:1px solid #dee5ec;overflow-wrap:anywhere}
+h2:focus{outline:none}.meter{margin:8px 0 16px}.actions{display:flex;flex-wrap:wrap;gap:10px}
+#progress{font-size:.92rem;color:#255872}.panel{padding:clamp(14px,3vw,26px)}
+@media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.nav a{font-size:.82rem;padding:5px}.report td,.report th{padding:6px}}
+</style></head><body>
+<header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Diagnostic 2</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">Diagnostic 2 · BTS SIO 1 · Non noté</div>
+<h1>Lire et comprendre un programme</h1></div></div>
+<main class="wrap main">
+<section class="panel" id="intro"><h2>9 exercices · 25 à 30 minutes</h2>
+<p>Vous allez suivre les commandes d’une billetterie, vérifier des accès et repérer une erreur de calcul. Lisez les instructions de haut en bas. Vous n’avez aucun logiciel à installer ni de code à écrire.</p>
+<p>Travaillez individuellement. Vous pouvez revenir sur vos réponses ou choisir « Je ne sais pas ». Le corrigé apparaîtra à la fin.</p>
+<p class="note">Votre bilan sur 20 est indépendant du premier diagnostic. Il reste dans cette page jusqu’à sa fermeture ou son actualisation. Vous pourrez le télécharger. Aucun résultat n’est envoyé automatiquement.</p>
+<button id="begin">Commencer les exercices</button><noscript>Activez JavaScript dans votre navigateur pour démarrer.</noscript></section>
+<section class="panel" id="work" hidden>
+<div id="progress"></div><div class="meter"><div id="bar"></div></div>
+<h2 tabindex="-1" id="heading"></h2><p id="prompt"></p><pre id="program"></pre>
+<fieldset id="fields" class="choices" aria-labelledby="heading"></fieldset>
+<label class="choice"><input id="skip" type="checkbox">Je ne sais pas</label>
+<p id="error" role="alert" style="color:#9e342b"></p>
+<div class="qactions"><button id="prev" class="secondary">Précédent</button><button id="next">Suivant</button></div>
+</section>
+<section class="panel" id="result" hidden><h2 tabindex="-1" id="score"></h2>
+<p>Ouvrez chaque exercice pour comparer votre réponse au corrigé.</p><div id="review"></div>
+<p class="muted">Le fichier JSON contient vos réponses et vos points par exercice, sans votre nom. Si votre enseignant vous le demande, renommez-le avec votre nom avant de le lui remettre.</p>
+<div class="actions"><button id="save">Télécharger mon bilan JSON</button><a class="button secondary" href="nuxy.html">Préparer mon compte Nuxy</a></div>
+</section></main>
+<footer class="wrap"><a href="index.html">Accueil</a> · <a href="diagnostic.html">Diagnostic 1</a></footer>
+<script>
+'use strict';
+const exercises = [
+["Choisir un type de donnée","Une billetterie enregistre les informations suivantes. Choisissez le type le plus adapté à chaque usage. Un type peut servir plusieurs fois.","",[["Code du billet « 0075 » à conserver tel quel",0],["Nombre de places réservées",1],["Prix unitaire de 8,50 € utilisé dans les calculs",2],["Billet déjà utilisé (vrai ou faux)",3]],"Le code est du texte pour garder les zéros. On compte les places avec un entier. Le prix peut avoir des décimales. Le dernier champ ne prend que deux valeurs."],
+["Calculer le montant d’une commande","Trois billets coûtent 8 € chacun. Les frais de dossier s’appliquent une seule fois à la commande. Le signe = affecte une valeur et * indique une multiplication.","prix = 8\nquantite = 3\nfrais = 2\nsousTotal = prix * quantite\ntotal = sousTotal + frais",[["Sous-total en euros",24],["Total à payer en euros",26]],"Les trois billets coûtent 3 × 8 = 24 €. On ajoute ensuite les 2 € de frais, soit 26 €."],
+["Appliquer une remise","Une remise de 5 € est accordée dès 40 € d’achat, 40 € compris. Complétez la condition du if (« si »), puis calculez le montant à payer pour un achat de 40 €.","montant = 40\nSI montant … 40 ALORS\n  montant = montant - 5\nFIN SI\nAFFICHER montant",[["Signe à placer entre montant et 40",">=",[">",">=","\u003c","\u003c="]],["Montant affiché en euros",35]],"Le signe >= signifie « supérieur ou égal à ». Le seuil est atteint, donc on retire 5 € à 40 €."],
+["Autoriser une connexion","Le programme vérifie le compte, le mot de passe et le code de secours. Les parenthèses regroupent les deux moyens de se connecter. Cochez toutes les personnes qui peuvent entrer. Chaque bonne sélection vaut un point et chaque erreur retire un point, avec un minimum de zéro.","SI compteActif ET (motDePasseCorrect OU codeValide) ALORS\n  AFFICHER \"Accès autorisé\"\nSINON\n  AFFICHER \"Accès refusé\"\nFIN SI",[["Ana · compte actif, mot de passe correct, code invalide",true],["Léo · compte inactif, mot de passe correct, code valide",false],["Inès · compte actif, mot de passe incorrect, code valide",true],["Sam · compte actif, mot de passe incorrect, code invalide",false]],"Le compte doit être actif. Ana utilise son mot de passe et Inès son code. Le compte de Léo est inactif. Sam ne fournit aucun des deux justificatifs valides."],
+["Suivre une boucle for","La caisse contient 5 € au départ. À chaque tour de la boucle for (« pour »), on ajoute le double de i. Le premier tour est déjà rempli. Complétez la colonne de droite.","caisse = 5\nPOUR i DE 1 À 4 INCLUS\n  caisse = caisse + 2 * i\nFIN POUR",[["Après le tour 2",11],["Après le tour 3",17],["Après le tour 4",25]],"La caisse conserve son montant entre deux tours. À partir de 7 €, on ajoute successivement 4 €, 6 € et 8 €."],
+["Repérer une boucle infinie","Une boucle while (« tant que ») recommence si sa condition est encore vraie. Que se passe-t-il ici ?","places = 3\nTANT QUE places > 0\n  AFFICHER \"Billet imprimé\"\n  places = places + 1\nFIN TANT QUE",[["Sélectionnez une seule réponse.","Le message se répète indéfiniment.",["Le message apparaît trois fois.","Le message se répète indéfiniment.","Le message ne s’affiche jamais."]]],"Le nombre de places passe de 3 à 4, puis à 5 et continue d’augmenter. Il reste positif. Il faudrait retirer 1 à chaque tour pour arrêter la boucle après trois billets."],
+["Lire un tableau de notes","La première case a pour indice 0. Ainsi, notes[0] vaut 14. Le programme corrige une note puis calcule une moyenne. Le signe / indique une division.","notes = [14, 8, 16, 10]\nnotes[1] = notes[1] + 2\nmoyenne = (notes[1] + notes[2]) / 2",[["Nouvelle valeur de notes[1]",10],["Valeur de moyenne",13]],"La deuxième case passe de 8 à 10. La troisième contient 16. Leur moyenne vaut (10 + 16) / 2, soit 13."],
+["Compléter une fonction","La fonction reste doit renvoyer le nombre de places encore libres. Complétez son calcul, puis indiquez ce que le programme affiche.","FONCTION reste(capacite, vendues)\n  RENVOYER …\nFIN FONCTION\n\nlibres = reste(30, 12)\nAFFICHER libres",[["Expression à placer après RENVOYER","capacite - vendues",["vendues - capacite","capacite + vendues","capacite - vendues"]],["Nombre affiché",18]],"Lors de l’appel de la fonction, capacite reçoit 30 et vendues reçoit 12. Il reste 30 − 12 = 18 places."],
+["Trouver et corriger une erreur","Le programme doit calculer le prix de quatre billets à 6 € et ajouter 3 € de frais pour toute la commande. Sélectionnez la ligne erronée, puis sa correction.","1   prix = 6\n2   quantite = 4\n3   frais = 3\n4   billets = prix * quantite\n5   total = billets + frais * quantite\n6   AFFICHER total",[["Ligne à corriger","5",["1","2","3","4","5","6"]],["Instruction corrigée","total = billets + frais",["billets = prix + quantite","total = billets + frais","total = (billets + frais) * quantite"]]],"La ligne 5 facture quatre fois les frais. Le bon total est 6 × 4 + 3 = 27 €, au lieu de 36 €."]
+];
+function downloadReport(report){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=report.diagnostic+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+const $=id=>document.getElementById(id);
+const types=['Chaîne de caractères (string)','Entier (integer)','Réel (real)','Booléen (boolean)'];
+const points=[4,2,2,2,3,1,2,2,2];
+const states=exercises.map((e,i)=>({skip:false,values:e[3].map(()=>i===3?false:'')}));
+let current=0;
+function element(tag,text='',cls=''){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=cls;
+  return node;
+}
+function focusTitle(id){
+  $(id).focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function draw(){
+  const [title,question,code,items]=exercises[current],state=states[current];
+  $('progress').textContent='Exercice '+(current+1)+' sur 9';
+  $('bar').style.width=(current+1)*100/9+'%';
+  $('heading').textContent=title;
+  $('prompt').textContent=question;
+  $('program').hidden=!code;
+  $('program').textContent=code;
+  $('fields').replaceChildren();
+  $('error').textContent='';
+  $('skip').checked=state.skip;
+  $('fields').disabled=state.skip;
+  let body;
+  if(current===4){
+    const table=element('table','','report');
+    const head=table.createTHead().insertRow();
+    head.append(element('th','Tour (i)'),element('th','Caisse après le tour (€)'));
+    body=table.createTBody();
+    body.insertRow().append(element('td','1'),element('td','7 = 5 + 2 × 1'));
+    $('fields').append(table);
+  }
+  items.forEach(([label,expected,options],j)=>{
+    if(current===5){
+      $('fields').append(element('strong',label));
+      for(const value of options){
+        const row=element('label','','choice'),input=element('input');
+        input.type='radio';input.name='loop';input.checked=state.values[j]===value;
+        input.onchange=()=>state.values[j]=value;
+        row.append(input,value);$('fields').append(row);
+      }
+      return;
+    }
+    const row=element('label',label,'choice line');
+    let input;
+    if(current===3){
+      input=element('input');input.type='checkbox';input.checked=state.values[j];
+      input.onchange=()=>state.values[j]=input.checked;
+      row.className='choice';row.prepend(input);
+    }else{
+      if(current===0||options){
+        input=element('select');
+        input.add(new Option('Choisir…',''));
+        for(const value of (current===0?types:options)) input.add(new Option(value,value));
+      }else{
+        input=element('input','','num');input.inputMode='decimal';input.maxLength=10;
+      }
+      input.value=state.values[j];
+      input.oninput=input.onchange=()=>state.values[j]=input.value.trim();
+      row.append(input);
+    }
+    if(body){
+      input.setAttribute('aria-label',label);
+      const cell=element('td');cell.append(input);
+      body.insertRow().append(element('td',String(j+2)),cell);
+    }else $('fields').append(row);
+  });
+  $('prev').disabled=current===0;
+  $('next').textContent=current===8?'Valider et voir mon bilan':'Suivant';
+  focusTitle('heading');
+}
+function grade(i,state){
+  const [title,,,items,explanation]=exercises[i];
+  const answers=items.map(([label,expected],j)=>{
+    const target=i===0?types[expected]:expected;
+    const value=state.skip?null:state.values[j];
+    const correct=!state.skip && (typeof target==='number'?Number(String(value).replace(',','.'))===target:value===target);
+    return {label,value,target,correct};
+  });
+  const count=answers.filter(a=>a.correct).length;
+  // Pour la connexion, les deux bons choix sont requis et chaque intrus annule un bon choix.
+  const earned=i===3?Math.max(0,answers.reduce((score,a)=>score+(a.value?(a.correct?1:-1):0),0)):count;
+  return {title,earned,max:points[i],skipped:state.skip,answers,explanation};
+}
+function display(v){return v===null?'Je ne sais pas':v===true?'coché':v===false?'non coché':String(v)}
+function finish(){
+  const results=states.map((s,i)=>grade(i,s));
+  const total=results.reduce((n,r)=>n+r.earned,0);
+  $('score').textContent='Diagnostic 2 · '+total+' / 20';
+  results.forEach((r,i)=>{
+    const item=element('details');
+    item.append(element('summary',(i+1)+' · '+r.title+' — '+r.earned+' / '+r.max+(r.skipped?' · Je ne sais pas':'')));
+    item.append(element('p',exercises[i][1]));
+    if(exercises[i][2])item.append(element('pre',exercises[i][2]));
+    for(const a of r.answers){
+      item.append(element('p',a.label+' — '+display(a.value)+(a.correct?' ✓':' · Réponse attendue : '+display(a.target))));
+    }
+    item.append(element('p',r.explanation,'note'));
+    $('review').append(item);
+  });
+  $('save').onclick=()=>downloadReport({diagnostic:'diagnostic-2',total,max:20,exercices:results.map(r=>({titre:r.title,points:r.earned,max:r.max,incertain:r.skipped,reponses:r.answers.map(a=>({champ:a.label,valeur:a.value,juste:a.correct}))}))});
+  $('work').hidden=true;$('result').hidden=false;focusTitle('score');
+}
+$('begin').onclick=()=>{$('intro').hidden=true;$('work').hidden=false;draw()};
+$('skip').onchange=()=>{
+  states[current].skip=$('skip').checked;
+  $('fields').disabled=$('skip').checked;
+  $('error').textContent='';
+};
+$('prev').onclick=()=>{if(current>0){current--;draw()}};
+$('next').onclick=()=>{
+  const {skip,values}=states[current];
+  if(!skip){
+    if(values.includes('')||(current===3&&!values.some(Boolean))){
+      $('error').textContent='Complétez la réponse ou choisissez « Je ne sais pas ».';return;
+    }
+    if(values.some((v,j)=>current!==0&&typeof exercises[current][3][j][1]==='number'&&!/^-?\d+([.,]\d+)?$/.test(v))){
+      $('error').textContent='Saisissez un nombre sans unité dans chaque case numérique.';return;
+    }
+  }
+  if(current===8)finish();else{current++;draw()}
+};
+</script></body></html>
