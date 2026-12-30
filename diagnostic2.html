@@ -18,7 +18,15 @@ input[type=number]{font:inherit;width:7rem;padding:6px;border:1px solid #879bab;
 input[type=checkbox]{accent-color:#246585;margin-right:8px}
 output{background:#ddf4e9;color:#124c3a;font-size:1.12rem;font-weight:700;display:block;padding:12px;border-radius:6px;margin:12px 0}
 output[data-error=true]{background:#fff0d9;color:#7a400c}
-#actions{list-style:none;padding:0}#actions span{flex:1}#actions .row{flex-wrap:nowrap;gap:6px}#actions button{padding:4px 11px}
+.age-example{margin:12px auto;text-align:center;max-width:460px}
+.age-example svg{display:block;margin:auto;max-width:420px}
+.branch{fill:none;stroke:#435b70;stroke-width:2;marker-mid:none}
+.active-path .branch{stroke:#137557;stroke-width:4}
+.active-path path:not(.branch){fill:#c3f4db;stroke:#137557;stroke-width:3}
+.age-example button{margin:4px;padding:8px 12px}
+.age-example button[aria-pressed=true]{background:#176449}
+.legend{list-style:none;padding:0}.legend li{display:flex;align-items:center;gap:14px}.legend svg{flex:0 0 56px;width:56px}
+@media print{.age-example,.legend{break-inside:avoid}}
 .report{max-width:100%}.report th{text-align:left}
 @media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.panel{padding:14px}.report td,.report th{padding:5px;font-size:.88rem}}
 @media print{header,footer,.button,button,.interactive,details{display:none}.panel{box-shadow:none;padding:8px;break-inside:avoid}.ticket,.ticket b,.ticket h2,.hero,.hero p{color:black;background:white}}
@@ -30,13 +38,14 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 #message{font-weight:650;color:#175e4e}
 </style></head><body>
 <header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Mini-TP</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
-<div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Travail individuel · 45 à 55 min</div>
+<div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Travail en binôme · 65 à 75 min</div>
 <h1>Concevoir une billetterie de cinéma</h1><p>Votre mission est de préparer un document qu’un autre développeur pourra utiliser pour programmer le guichet.</p></div></div>
 <main class="wrap main">
 <section class="panel"><h2>Avant de commencer</h2>
-<p>Ouvrez un document vierge dans <strong>LibreOffice Writer</strong>. Indiquez votre nom, votre prénom et le titre « Conception d’une billetterie ». Enregistrez-le au format ODT pour pouvoir le modifier.</p>
+<p>Après le QCM individuel, formez un binôme. Créez ensemble un seul document dans <strong>LibreOffice Writer</strong>. Indiquez les noms et prénoms des deux membres et le titre « Conception d’une billetterie ». Enregistrez-le au format ODT pour pouvoir le modifier.</p>
+<p>Pendant que l’un manipule le logiciel, l’autre vérifie les choix et les explique à voix haute. Échangez les rôles au cours de la partie 4. Chacun doit pouvoir expliquer le schéma complet.</p>
 <p>Reprenez les six titres numérotés ci-dessous avec le style <strong>Titre 1</strong>. Rédigez vos réponses dans Writer, avec vos propres mots. Vous pouvez garder cette page ouverte à côté de votre document.</p>
-<div class="note"><strong>À remettre à votre enseignant</strong><br>Un PDF nommé <code>NOM_Prenom_Conception_Billetterie.pdf</code>. Le site sert à vous guider et à tester vos idées. Il ne recueille pas votre document.</div>
+<div class="note"><strong>À remettre à votre enseignant</strong><br>Un seul PDF par binôme nommé <code>NOM1_NOM2_Conception_Billetterie.pdf</code>. Le site sert à vous guider et à tester vos idées. Il ne recueille pas votre document.</div>
 </section>
 <aside class="ticket">
 <h2>La demande du cinéma des Alpes</h2>
@@ -48,7 +57,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 </ol>
 <p><strong>Que se passe-t-il ensuite ?</strong></p>
 <ul>
-<li>Le guichet vérifie qu’il reste assez de places pour tout le groupe. Si la quantité est valide, il affiche le montant à payer. À ce stade, aucune place n’est réservée.</li>
+<li>Le guichet vérifie qu’il reste assez de places pour tout le groupe. Si la quantité est valide, il affiche le montant à payer. À ce stade, aucune place n’est réservée. Si le client renonce, la demande se termine sans modifier le registre ni les places disponibles.</li>
 <li>Lorsque le client confirme, le guichet enregistre la réservation dans un registre. Chaque réservation reçoit un numéro unique. Le registre indique aussi le nombre de places, le tarif et le montant total.</li>
 <li>Le guichet retire alors les places réservées du nombre de places disponibles. Le client suivant voit ce nouveau nombre.</li>
 <li>Si la quantité est inférieure à 1 ou dépasse le nombre de places restantes, le guichet explique le refus. Il n’enregistre rien et le nombre de places disponibles ne change pas.</li>
@@ -72,12 +81,56 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <section class="panel"><h2>3. Règles de gestion</h2>
 <p>Écrivez les règles que le cinéma impose au guichet. Utilisez des phrases courtes, par exemple « Si …, alors … ». Précisez quand refuser, quel tarif appliquer et comment obtenir le total.</p>
 <p>Précisez à quel moment le guichet ajoute une ligne au registre. Comment calcule-t-il le nombre de places restantes ? Que se passe-t-il si le groupe prend exactement les dernières places ?</p></section>
-<section class="panel"><h2>4. Conception de l’algorithme</h2>
-<p>Rédigez une liste numérotée d’instructions en français. Partez de la saisie du client et allez jusqu’au message affiché. Indiquez clairement quand le traitement s’arrête en cas de refus. Vous n’avez pas à écrire de JavaScript.</p>
-<p>Décrivez aussi ce qui se passe après la confirmation. Utilisez les noms de votre tableau. Imaginez ensuite l’arrivée du client suivant. Quelle valeur doit-il retrouver ?</p>
-<details class="interactive"><summary>Après rédaction · Vérifier l’ordre des actions</summary>
-<p>La saisie est terminée. Le cinéma souhaite contrôler la demande avant de choisir le prix. Utilisez les flèches pour ordonner ces six actions, puis comparez avec votre liste.</p>
-<ol id="actions"></ol><button id="verify" type="button">Vérifier l’ordre</button><p id="feedback" aria-live="polite"></p></details></section>
+<section class="panel"><h2>4. Conception de l’algorithme avec draw.io</h2>
+<p>Un <strong>algorigramme</strong> représente les actions et les décisions d’un programme. Partez du début et suivez les flèches. À chaque question, choisissez la branche « Oui » ou « Non ».</p>
+<h3>A. Lire un exemple avant de dessiner</h3>
+<p>Un programme demande un âge et affiche « Majeur » ou « Mineur ». Quel chemin suit-il pour 17 ans ? Et pour 18 ans exactement ? Faites une prévision, puis utilisez les boutons pour la vérifier.</p>
+<figure class="age-example">
+<svg viewBox="0 0 440 382" width="100%" role="img" aria-labelledby="titreAge descAge" xmlns="http://www.w3.org/2000/svg">
+<title id="titreAge">Algorigramme de vérification de la majorité</title>
+<desc id="descAge">Saisir l’âge. Si l’âge est supérieur ou égal à 18, afficher Majeur. Sinon afficher Mineur. Les deux chemins aboutissent à la fin.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#435b70"/></marker></defs>
+<g stroke="#435b70" fill="none" stroke-width="2" marker-end="url(#arrow)"><path d="M220 44V67"/><path d="M220 109V135"/><path d="M220 309V333"/></g>
+<rect x="155" y="6" width="130" height="38" rx="19" fill="#dcfce7" stroke="#247656"/>
+<path d="M142 68H316L298 109H124Z" fill="#e1efff" stroke="#216490"/>
+<path d="M220 136L326 181L220 226L114 181Z" fill="#fff1cd" stroke="#b3731d"/>
+<rect x="155" y="334" width="130" height="38" rx="19" fill="#dcfce7" stroke="#247656"/>
+<g fill="#18344c" font-size="16" text-anchor="middle" font-weight="600">
+<text x="220" y="31">Début</text><text x="220" y="94">Saisir l’âge</text><text x="220" y="187">Âge ≥ 18 ?</text><text x="220" y="359">Fin</text></g>
+<g id="yes"><path class="branch" marker-end="url(#arrow)" d="M114 181H102V243"/><path class="branch" d="M102 288V309H220"/><path d="M26 244H196L178 288H8Z" fill="#e1efff" stroke="#216490"/>
+<g text-anchor="middle" font-size="15" font-weight="600" fill="#18344c"><text x="72" y="212">Oui</text><text x="102" y="271">Afficher « Majeur »</text></g></g>
+<g id="no"><path class="branch" marker-end="url(#arrow)" d="M326 181H338V243"/><path class="branch" d="M338 288V309H220"/><path d="M262 244H432L414 288H244Z" fill="#e1efff" stroke="#216490"/>
+<g text-anchor="middle" font-size="15" font-weight="600" fill="#18344c"><text x="371" y="212">Non</text><text x="338" y="271">Afficher « Mineur »</text></g></g>
+</svg>
+<figcaption class="interactive">
+<button type="button" id="age17" aria-pressed="false">Tester 17 ans</button>
+<button type="button" id="age18" aria-pressed="false">Tester 18 ans</button>
+<p id="ageResult" role="status">Le signe ≥ signifie « supérieur ou égal à ».</p>
+</figcaption></figure>
+<h3>B. Reconnaître les symboles</h3>
+<ul class="legend">
+<li><svg viewBox="0 0 64 36" aria-hidden="true"><rect x="2" y="4" width="60" height="28" rx="14" fill="#dcfce7" stroke="#247656"/></svg><span><b>Ovale ou rectangle arrondi</b> pour le début ou la fin.</span></li>
+<li><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M12 4H62L52 32H2Z" fill="#e1efff" stroke="#216490"/></svg><span><b>Parallélogramme</b> pour saisir une donnée ou afficher un message.</span></li>
+<li><svg viewBox="0 0 64 36" aria-hidden="true"><rect x="3" y="4" width="58" height="28" fill="#f1e7ff" stroke="#8053ad"/></svg><span><b>Rectangle</b> pour une action, par exemple calculer un prix ou enregistrer une réservation.</span></li>
+<li><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M32 1L63 18L32 35L1 18Z" fill="#fff1cd" stroke="#b3731d"/></svg><span><b>Losange</b> pour une question avec deux sorties, « Oui » et « Non ».</span></li>
+<li><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M4 18H59M49 10L59 18L49 26" stroke="#435b70" fill="none" stroke-width="3"/></svg><span><b>Flèche</b> pour indiquer l’ordre des opérations.</span></li>
+</ul>
+<h3>C. Dessiner le fonctionnement de la billetterie</h3>
+<p><strong>Réalisez un seul algorigramme pour votre binôme, celui de la billetterie.</strong> L’exemple sur l’âge sert uniquement de guide. Aucune ligne de JavaScript n’est demandée.</p>
+<p><a class="button" href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">Ouvrir draw.io dans un nouvel onglet</a></p>
+<ol>
+<li>Si un emplacement est demandé, choisissez <strong>Appareil (Device)</strong>. Créez un diagramme vierge et enregistrez-le sous <code>Billetterie.drawio</code>.</li>
+<li>Faites glisser une forme depuis le panneau de gauche. Double-cliquez dessus pour écrire une action ou une question courte.</li>
+<li>Reliez les formes avec les flèches de connexion. Double-cliquez sur chaque flèche qui sort d’un losange pour lui donner le libellé « Oui » ou « Non ».</li>
+<li>Représentez la saisie et les contrôles de la quantité. Prévoyez le message de refus si la demande est impossible. <strong>Échangez alors vos rôles.</strong></li>
+<li>Complétez le choix du tarif, le calcul et l’affichage du prix, puis la décision du client. Montrez ce qui change dans le registre et dans les places disponibles si le client confirme. Que se passe-t-il s’il renonce ?</li>
+</ol>
+<div class="note"><strong>Vérifiez votre schéma à deux.</strong> Suivez les flèches pour une demande refusée, une demande abandonnée et une réservation confirmée. Seule la dernière doit modifier le registre et les disponibilités. Le schéma peut se terminer après une demande. Le client suivant retrouve alors les places restantes.</div>
+<h3>D. Insérer votre algorigramme dans Writer</h3>
+<ol><li>Enregistrez votre fichier <code>.drawio</code> pour pouvoir le corriger après les tests.</li>
+<li>Dans draw.io, choisissez <strong>Fichier → Exporter en tant que → PNG</strong> (File → Export As → PNG). Exportez le schéma entier sous <code>Billetterie.png</code>.</li>
+<li>Dans Writer, placez le curseur sous le titre de la partie 4. Choisissez <strong>Insertion → Image</strong> et sélectionnez le PNG. Vérifiez que les textes et les flèches sont lisibles, au besoin sur une page entière.</li></ol>
+</section>
 <section class="panel"><h2>5. Préparation et réalisation des tests</h2>
 <h3>A. Prévoir les résultats dans Writer</h3>
 <p>Créez un second tableau avec les quatre colonnes suivantes. <strong>Les demandes se suivent dans l’ordre indiqué.</strong> Commencez avec 120 places, puis repartez à chaque ligne du nombre de places restantes à la ligne précédente.</p>
@@ -87,7 +140,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <details><summary>Besoin d’aide pour suivre les calculs ?</summary><p>Sur un brouillon, notez le nombre de places avant la demande. Si le groupe obtient ses places, soustrayez la quantité réservée. Sinon, recopiez la valeur précédente. Vérifiez à chaque étape que le nombre de places réservées ajouté au nombre de places disponibles donne 120.</p></details>
 <h3>B. Comparer avec le simulateur</h3>
 <div class="interactive box">
-<label><input type="checkbox" id="ready">J’ai écrit les sept résultats attendus dans mon document.</label>
+<label><input type="checkbox" id="ready">Nous avons écrit les sept résultats attendus dans notre document.</label>
 <p><button type="button" disabled id="open">Ouvrir le simulateur</button></p>
 <div id="lab" hidden>
 <h3>Guichet · Séance de 20 h</h3>
@@ -105,56 +158,31 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <p id="storage" class="muted">Les réservations fictives sont conservées dans cet onglet, même si vous actualisez la page. Aucun envoi au cinéma ou à l’enseignant.</p>
 <button type="button" id="reset" class="secondary">Recommencer avec 120 places</button>
 </div></div>
-<p>Reproduisez les sept demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorithme si nécessaire.</p>
+<p>Reproduisez les sept demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorigramme si nécessaire. Dans ce cas, exportez-le à nouveau et remplacez l’image dans Writer.</p>
 <p><strong>Contrôle final.</strong> Dans Writer, indiquez le nombre de réservations enregistrées, le nombre de places vendues et la recette totale. Vérifiez ces trois résultats en additionnant les lignes du registre. Pourquoi celui-ci ne contient-il pas sept lignes ?</p>
 <details><summary>Deux erreurs à rechercher dans votre raisonnement</summary><p>Que se passerait-il si le guichet comparait toujours la demande à 120 ? Et s’il retirait les places dès la saisie, avant la confirmation ? Donnez un exemple pour chaque erreur.</p></details>
 <details><summary>Si vous avez terminé en avance · Deux tarifs dans une commande</summary><p>Le cinéma souhaite accepter deux places au plein tarif et trois au tarif étudiant dans une même commande. Décrivez les changements à apporter aux données, au contrôle de capacité et au calcul du prix. Prévoyez le résultat à la main.</p></details></section>
-<section class="panel"><h2>6. Bilan personnel</h2>
-<p>En quelques phrases, décrivez une difficulté ou un choix qui vous a fait hésiter. Quel test a confirmé ou changé votre raisonnement ? Quelle notion aimeriez-vous retravailler avant de programmer ?</p></section>
+<section class="panel"><h2>6. Bilans individuels</h2>
+<p>Dans le document commun, rédigez chacun un court paragraphe signé de votre prénom. Décrivez une difficulté ou un choix qui vous a fait hésiter. Quel test a confirmé ou changé votre raisonnement ? Quelle notion aimeriez-vous retravailler avant de programmer ?</p></section>
 <section class="panel"><h2>Remettre votre travail</h2>
-<ol><li>Vérifiez la présence de votre nom, des six parties et des deux tableaux complétés.</li>
+<ol><li>Vérifiez la présence de vos deux noms, des six parties, des deux tableaux, de l’algorigramme et des deux bilans individuels.</li>
 <li>Enregistrez votre document Writer, puis exportez-le au format PDF.</li>
-<li>Nommez le fichier <code>NOM_Prenom_Conception_Billetterie.pdf</code> et ouvrez-le pour vérifier que les tableaux sont lisibles.</li>
-<li>Transmettez ce PDF à votre enseignant selon les consignes données en classe. Conservez le fichier ODT pour la prochaine séance.</li></ol>
-<a class="button" href="nuxy.html">Préparer mon compte Nuxy</a></section>
+<li>Nommez le fichier <code>NOM1_NOM2_Conception_Billetterie.pdf</code> et ouvrez-le pour vérifier que les tableaux et le schéma sont lisibles.</li>
+<li>Un seul membre du binôme transmet le PDF à l’enseignant selon les consignes données en classe. Conservez tous les deux les fichiers ODT et .drawio pour la prochaine séance.</li></ol>
+<a class="button" href="nuxy.html">Chacun prépare son compte Nuxy</a></section>
 </main><footer class="wrap"><a href="index.html">Accueil</a> · Activité non notée</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const actions=['Comparer la demande aux places disponibles et vérifier qu’elle est positive. En cas de refus, expliquer pourquoi et arrêter le traitement.','Choisir le prix unitaire selon le tarif.','Multiplier le nombre de places par le prix unitaire.','Afficher le total et attendre la confirmation du client.','Après confirmation, enregistrer la réservation avec son numéro.','Mettre à jour le nombre de places disponibles et afficher le numéro de la réservation enregistrée.'];
-const order=[2,4,3,1,5,0];
-function draw(){
-  $('actions').replaceChildren();
-  order.forEach((v,i)=>{
-    const row=document.createElement('li'),text=document.createElement('span');
-    row.className='row box';text.textContent=(i+1)+'. '+actions[v];row.append(text);
-    for(const delta of [-1,1]){
-      const btn=document.createElement('button'),j=i+delta;
-      btn.type='button';btn.className='secondary';btn.textContent=delta<0?'↑':'↓';
-      btn.disabled=j<0||j>=order.length;
-      btn.setAttribute('aria-label',(delta<0?'Monter':'Descendre')+' · '+actions[v]);
-      btn.onclick=()=>{
-        [order[i],order[j]]=[order[j],order[i]];
-        $('feedback').textContent='';draw();
-        const buttons=$('actions').children[j].querySelectorAll('button');
-        const target=buttons[delta<0?0:1];
-        (target.disabled?buttons[delta<0?1:0]:target).focus();
-      };
-      row.append(btn);
-    }
-    $('actions').append(row);
-  });
+function showAge(age){
+  const adult=age>=18;
+  $('yes').classList.toggle('active-path',adult);
+  $('no').classList.toggle('active-path',!adult);
+  for(const n of [17,18])$('age'+n).setAttribute('aria-pressed',String(n===age));
+  $('ageResult').textContent=adult?'18 est égal à 18. Le test est vrai. Suivez « Oui » vers « Majeur ».':'17 est inférieur à 18. Le test est faux. Suivez « Non » vers « Mineur ».';
 }
-$('verify').onclick=()=>{
-  const i=order.findIndex((v,k)=>v!==k);
-  $('feedback').textContent=i<0?'Ordre correct. Vérifiez maintenant le cas du refus dans votre document.':[
-    'Quelle action évite de calculer le prix d’une demande impossible ?',
-    'Quelle information manque encore pour faire la multiplication ?',
-    'Avez-vous calculé le montant avant de l’afficher ?',
-    'Le client doit pouvoir vérifier le montant avant de confirmer.',
-    'Le numéro doit être enregistré avant d’être affiché.'
-  ][i];
-};
+$('age17').onclick=()=>showAge(17);
+$('age18').onclick=()=>showAge(18);
 const capacite=120;
 const cle='cinema-alpes-seance-20h-v1';
 const tarif=etudiant=>etudiant?6:9;
@@ -239,5 +267,4 @@ $('reset').onclick=()=>{
   if(!confirm('Effacer les réservations de cet exercice et repartir avec 120 places ?'))return;
   registre=[];sauvegarder();preparer('Nouvelle simulation · 120 places disponibles.');
 };
-draw();
 </script></body></html>
