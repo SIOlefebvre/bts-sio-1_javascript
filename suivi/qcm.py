@@ -263,7 +263,7 @@ def process(e,c,headers):
 
 def application(environ,start_response):
     from http import HTTPStatus
-    headers=[('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Referrer-Policy','no-referrer'),('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")]
+    headers=[('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Referrer-Policy','same-origin'),('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")]
     if environ.get('wsgi.url_scheme')!='https' and environ.get('HTTP_X_FORWARDED_PROTO')!='https':
         status,body=403,'HTTPS requis'
     elif not DB.is_file():
