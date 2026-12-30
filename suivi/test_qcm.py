@@ -54,12 +54,15 @@ def run():
     assert r['total']==20 and json.loads(send()[2])['reference']==r['reference']
     assert json.loads(send(answers={**ok,'q01':'D','q02':'NSP'})[2])['total']==18
     assert '18.0 / 20' in get() and 'Effectif · 1' in get()
+    # Une erreur en fin de QCM ne doit pas faire remonter la question.
+    assert json.loads(send(answers={**ok,'q19':'NSP','q20':'A'})[2])['total']==18
+    assert re.findall(r'<summary>(Q[0-9]{2}) · ',get())==[k.upper() for k in qcm.KEYS]
     assert send(name='=Test <b>')[0]==200
     assert '&lt;b&gt;' in get()
     with ThreadPoolExecutor(max_workers=8) as pool:
         assert all(x==200 for x in pool.map(lambda i:send(name=f'Exemple {i}')[0], range(26)))
     data=list(csv.reader(io.StringIO(get('/?room=1&csv=1')),delimiter=';'))
-    assert len(data)==30 and len(data[0])==30 and data[3][0].startswith("'=")
+    assert len(data)==31 and len(data[0])==30 and data[4][0].startswith("'=")
     assert act('close')==303 and send()[0]==403
     assert act('reopen')==303 and send()[0]==403
     assert act('delete',confirm='SUPPRIMER')==303
@@ -70,4 +73,4 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
         qcm.DB=Path(d)/'data'/'test.sqlite'
         run()
-    print('OK · /api-suivi, connexion, CORS, 20 réponses, code, doublons, statistiques, 26 envois concurrents, CSV, suppression, déconnexion et nettoyage')
+    print('OK · /api-suivi, connexion, CORS, 20 réponses, code, doublons, statistiques dans l’ordre Q01 à Q20, 26 envois concurrents, CSV, suppression, déconnexion et nettoyage')
