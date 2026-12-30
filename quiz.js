@@ -1,6 +1,5 @@
 'use strict';
 (() => {
-  // Les bonnes réponses ne servent qu'au mode d'entraînement local.
   // Lorsque l'API Alwaysdata est activée, le serveur calcule lui-même les résultats.
   // Thème, question, choix A à C, clé, explication, instructions éventuelles, quatrième choix éventuel.
   const data = [
@@ -72,13 +71,25 @@ function downloadReport(report){
   }
   const $ = id => document.getElementById(id);
   const api = /^https:\/\//.test(window.QCM_API_URL || '') ? window.QCM_API_URL : '';
+  const version='algo-2026-01';
   const choices = ['A','B','C'];
   const answers = {};
   let current = 0, name = '', busy = false;
   $('mode').textContent = api
-    ? 'Mode avec suivi enseignant : vos réponses seront transmises au serveur après confirmation.'
+    ? 'Suivi individuel · Indiquez votre nom, votre prénom et le code communiqué en classe. À la fin, vous confirmerez l’envoi de votre identité et de vos réponses à votre enseignant pour préparer la suite du cours.'
     : 'Mode découverte : aucun nom ni aucune réponse ne sont envoyés. Vous pourrez télécharger votre bilan à la fin.';
   $('identity').classList.toggle('hidden', !api);
+  const code=document.createElement('input');
+  code.className='field';code.maxLength=8;code.autocomplete='off';
+  code.placeholder='Code à 8 caractères';
+  const codeLabel=document.createElement('label');
+  codeLabel.append('Code de séance ',code);
+  $('identity').append(codeLabel);
+  const retry=document.createElement('div');
+  retry.className='note';retry.hidden=true;
+  retry.setAttribute('role','alert');
+  $('quiz').append(retry);
+  const readCode=()=>code.value.trim().toUpperCase();
   function show(id) {
     for (const section of ['start','quiz','result']) $(section).classList.toggle('hidden', section !== id);
     window.scrollTo({top:0,behavior:'instant'});
@@ -98,10 +109,8 @@ function downloadReport(report){
       select.style.cssText='font:inherit;padding:6px;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white;width:20rem;max-width:100%';
       select.setAttribute('aria-label','Type de '+row[1]);
       select.add(new Option('Choisir un type…',''));
-      // Le serveur historique accepte uniquement A, B, C et NSP.
       for(const type of types){
         const index=row.slice(2,5).indexOf(type);
-        if(api && index<0)continue;
         select.add(new Option(type,index<0?'D':choices[index]));
       }
       select.add(new Option('Je ne sais pas','NSP'));
@@ -139,6 +148,7 @@ function downloadReport(report){
   $('begin').addEventListener('click',()=>{
     if(api){
       name=$('student').value.trim().replace(/\s+/g,' ');
+      if(!/^[A-Z2-9]{8}$/.test(readCode())){alert('Saisissez le code à 8 caractères donné en classe.');code.focus();return;}
       if(name.length<3 || name.length>80){alert('Saisissez votre nom et votre prénom.');return;}
     }
     current=0;render();show('quiz');
@@ -146,14 +156,21 @@ function downloadReport(report){
   $('prev').addEventListener('click',()=>{if(current>0){current=current===5?0:current-1;render();}});
   $('next').addEventListener('click',async()=>{
     if(current<data.length-1){current=current===0?5:current+1;render();return;}
-    if(!api){
+    if(!api){displayReport();return;}
+    await submitAnswers();
+  });
+  function displayReport(receipt){
       const scores={},max={};
       data.forEach((d,i)=>{const id='q'+String(i+1).padStart(2,'0');max[d[0]]=(max[d[0]]||0)+1;scores[d[0]]=(scores[d[0]]||0)+Number((answers[id]||'NSP')===d[5]);});
       const total=Object.values(scores).reduce((a,b)=>a+b,0);
-      $('status').textContent='Résultat indicatif : '+total+' / 20. Ce résultat n’a pas été transmis à votre enseignant.';
+      $('status').textContent=receipt?'Enregistrement confirmé · '+receipt.total+' / 20 · Référence '+receipt.reference:'Résultat indicatif : '+total+' / 20. Ce résultat n’a pas été transmis à votre enseignant.';
       const table=document.createElement('table');table.className='report';
       const h=document.createElement('tr');for(const t of ['Notion','Réponses justes']){const th=document.createElement('th');th.textContent=t;h.append(th);}table.append(h);
       Object.keys(max).forEach(cat=>{const tr=document.createElement('tr');for(const s of [cat,scores[cat]+' / '+max[cat]]){const td=document.createElement('td');td.textContent=s;tr.append(td);}table.append(tr);});
+      if(receipt){
+        $('details').replaceChildren(table);
+        show('result');return;
+      }
       review(table);
       const save=document.createElement('button');
       save.textContent='Télécharger mon bilan JSON';
@@ -167,19 +184,42 @@ function downloadReport(report){
       hint.textContent='Pour conserver ce premier bilan avant de poursuivre, téléchargez-le ici. Le fichier ne contient pas votre nom. Si votre enseignant vous le demande, renommez-le avec votre nom.';
       $('details').append(hint,save);
       show('result');return;
-    }
-    if(busy || !confirm('Envoyer vos réponses à l’enseignant ?'))return;
-    busy=true;$('next').disabled=true;
+  }
+  async function submitAnswers(){
+    if(busy||!confirm('Envoyer votre nom et vos réponses à votre enseignant ?'))return;
+    busy=true;
+    $('next').disabled=$('prev').disabled=true;
+    retry.hidden=true;
+    const inputs=[...$('options').querySelectorAll('input')];
+    inputs.forEach(input=>input.disabled=true);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
     try{
-      const payload={name,quiz:'algo-v1',website:'',answers:{}};
+      const payload={name,code:readCode(),quiz:version,answers:{}};
       data.forEach((d,i)=>{const id='q'+String(i+1).padStart(2,'0');payload.answers[id]=answers[id]||'NSP';});
-      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const response=await fetch(api,{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
       const result=await response.json();
-      if(!response.ok||!result.ok)throw new Error(result.error||'Échec de l’enregistrement');
-      $('status').textContent='Merci ! Vos réponses ont été enregistrées. Référence : '+result.reference;
-      $('details').textContent='Votre enseignant pourra consulter les résultats par notion.';
-      show('result');
-    }catch(error){alert('Enregistrement non confirmé : '+error.message+'\nVos réponses sont conservées sur cette page, vous pouvez réessayer.');}
-    finally{busy=false;$('next').disabled=false;}
-  });
+      if(!response.ok||result.ok!==true||!result.reference||!Number.isInteger(result.total)){
+        failure(result.error||'Le serveur n’a pas confirmé le dépôt.');return;
+      }
+      displayReport(result);
+    }catch{
+      failure('Serveur inaccessible ou réponse interrompue.');
+    }finally{
+      clearTimeout(timer);
+      busy=false;$('next').disabled=$('prev').disabled=false;
+      inputs.forEach(input=>input.disabled=false);
+    }
+  }
+  function failure(message){
+    const tip=document.createElement('p');
+    tip.textContent='Enregistrement non confirmé. '+message+' Vos réponses restent dans cette page. Corrigez le code si nécessaire puis cliquez sur « Envoyer mes réponses ».';
+    const backup=document.createElement('button');
+    backup.textContent='Télécharger mes réponses de secours (JSON)';
+    backup.onclick=()=>downloadReport({diagnostic:'qcm-secours',quiz:version,nom:name,reponses:Object.fromEntries(data.map((_,i)=>{
+      const key='q'+String(i+1).padStart(2,'0');return [key,answers[key]||'NSP'];
+    }))});
+    retry.replaceChildren(tip,codeLabel,document.createElement('p'),backup);
+    retry.hidden=false;
+  }
 })();
