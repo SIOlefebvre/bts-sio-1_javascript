@@ -1,3 +1,3 @@
-// Ne pas envoyer de noms tant que le serveur Alwaysdata n'est pas opérationnel.
-// Exemple : window.QCM_API_URL = 'https://votre-site.alwaysdata.net/api.php';
+// Laisser vide sans serveur. Une fois le serveur installé et testé,
+// indiquer son URL publique HTTPS terminée par /api. Aucun secret ici.
 window.QCM_API_URL = '';
