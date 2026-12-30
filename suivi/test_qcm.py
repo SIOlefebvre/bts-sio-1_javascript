@@ -23,6 +23,9 @@ def run():
     qcm.init(pwd)
     assert 'Connexion enseignant' in simulate('/?csv=1&room=1')[2]
     assert simulate('/',dict(op='login',pwd='incorrect'))[0]==403
+    assert simulate('/api-suivi/')[1]['Referrer-Policy']=='same-origin'
+    for origin in ('null','https://invalid.example'):
+        assert simulate('/api-suivi/',dict(op='login',pwd=pwd),origin=origin)[0]==403
     st,headers,_=simulate('/',dict(op='login',pwd=pwd))
     assert st==303 and headers['Location']=='?room=0'
     for path in ('','/api-suivi','/api-suivi/'):
