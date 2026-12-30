@@ -36,11 +36,6 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 #remaining{color:#176348}#fill{width:100%;accent-color:#327a68}
 .scroll{overflow-x:auto}.scroll table{width:100%;font-variant-numeric:tabular-nums}
 #message{font-weight:650;color:#175e4e}
-.selfcheck{padding:14px;background:#f3f6f8;border-radius:10px;margin:14px 0}
-.selfcheck h3{margin:0 0 8px}.selfcheck fieldset{margin:14px 0 0;border:0;padding:0;min-width:0}
-.selfcheck legend{padding:0;font-weight:600}.selfcheck fieldset label{display:inline-block;margin:4px 18px 0 0;cursor:pointer}
-.selfcheck input[type=radio]{accent-color:#246585}.selfcheck input[type=text],#summaryText{font:inherit;padding:7px;max-width:100%;border:1px solid #879bab;border-radius:6px}
-#summaryText{width:100%}
 </style></head><body>
 <header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Mini-TP</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
 <div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Travail en binôme · 65 à 75 min</div>
@@ -49,7 +44,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <section class="panel"><h2>Avant de commencer</h2>
 <p>Après le QCM individuel, formez un binôme. Créez ensemble un seul document dans <strong>LibreOffice Writer</strong>. Indiquez les noms et prénoms des deux membres et le titre « Conception d’une billetterie ». Enregistrez-le au format ODT pour pouvoir le modifier.</p>
 <p>Pendant que l’un manipule le logiciel, l’autre vérifie les choix et les explique à voix haute. Échangez les rôles au cours de la partie 4. Chacun doit pouvoir expliquer le schéma complet.</p>
-<p>Reprenez les six titres numérotés ci-dessous avec le style <strong>Titre 1</strong>. Rédigez vos réponses dans Writer, avec vos propres mots. Vous pouvez garder cette page ouverte à côté de votre document.</p>
+<p>Reprenez les cinq titres numérotés ci-dessous avec le style <strong>Titre 1</strong>. Rédigez vos réponses dans Writer, avec vos propres mots. Vous pouvez garder cette page ouverte à côté de votre document.</p>
 <div class="note"><strong>À remettre à votre enseignant</strong><br>Un seul PDF par binôme nommé <code>NOM1_NOM2_Conception_Billetterie.pdf</code>. Déposez le PDF sur Nuage à l’aide du bouton situé à la fin du TP.</div>
 </section>
 <aside class="ticket">
@@ -161,28 +156,8 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <p>Reproduisez les sept demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorigramme si nécessaire. Dans ce cas, exportez-le à nouveau et remplacez l’image dans Writer.</p>
 <p><strong>Contrôle final.</strong> Dans Writer, indiquez le nombre de réservations enregistrées, le nombre de places vendues et la recette totale. Vérifiez ces trois résultats en additionnant les lignes du registre. Pourquoi celui-ci ne contient-il pas sept lignes ?</p>
 </section>
-<section class="panel"><h2>6. Bilans individuels</h2>
-<p>À tour de rôle, indiquez votre prénom et cochez une réponse par ligne. Il n’y a pas de bonne ou de mauvaise réponse. Choisissez ce que vous vous sentez capable de faire aujourd’hui.</p>
-<form id="bilans" autocomplete="off">
-<div class="selfcheck"><h3>Membre 1</h3>
-<label>Prénom <input name="prenom1" type="text" maxlength="50" required></label>
-<fieldset><legend>Je sais distinguer la capacité de la salle du nombre de places disponibles.</legend><label><input type="radio" name="q1_0" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q1_0" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q1_0" value="Pas encore" required> Pas encore</label></fieldset>
-<fieldset><legend>Je sais représenter une décision et ses deux réponses dans un algorigramme.</legend><label><input type="radio" name="q1_1" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q1_1" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q1_1" value="Pas encore" required> Pas encore</label></fieldset>
-<fieldset><legend>Je sais prévoir les places restantes après plusieurs demandes successives.</legend><label><input type="radio" name="q1_2" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q1_2" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q1_2" value="Pas encore" required> Pas encore</label></fieldset>
-</div>
-<div class="selfcheck"><h3>Membre 2</h3>
-<label>Prénom <input name="prenom2" type="text" maxlength="50" required></label>
-<fieldset><legend>Je sais distinguer la capacité de la salle du nombre de places disponibles.</legend><label><input type="radio" name="q2_0" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q2_0" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q2_0" value="Pas encore" required> Pas encore</label></fieldset>
-<fieldset><legend>Je sais représenter une décision et ses deux réponses dans un algorigramme.</legend><label><input type="radio" name="q2_1" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q2_1" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q2_1" value="Pas encore" required> Pas encore</label></fieldset>
-<fieldset><legend>Je sais prévoir les places restantes après plusieurs demandes successives.</legend><label><input type="radio" name="q2_2" value="Seul(e)" required> Seul(e)</label><label><input type="radio" name="q2_2" value="Avec de l’aide" required> Avec de l’aide</label><label><input type="radio" name="q2_2" value="Pas encore" required> Pas encore</label></fieldset>
-</div>
-<p><strong>Ajoutez les deux bilans dans la partie 6 de votre document Writer.</strong> Cliquez sur le bouton, puis collez le texte avec Ctrl + V. Les réponses restent dans cette page et ne sont pas envoyées automatiquement.</p>
-<button type="submit">Copier les deux bilans</button>
-<p id="copyStatus" role="status"></p>
-<textarea id="summaryText" aria-label="Bilans à copier dans Writer" readonly rows="10" hidden></textarea>
-</form></section>
 <section class="panel"><h2>Remettre votre travail</h2>
-<ol><li>Vérifiez la présence de vos deux noms, des six parties, des deux tableaux, de l’algorigramme et des deux bilans individuels.</li>
+<ol><li>Vérifiez la présence de vos deux noms, des cinq parties, des deux tableaux et de l’algorigramme.</li>
 <li>Enregistrez votre document Writer, puis exportez-le au format PDF.</li>
 <li>Nommez le fichier <code>NOM1_NOM2_Conception_Billetterie.pdf</code> et ouvrez-le pour vérifier que les tableaux et le schéma sont lisibles.</li>
 <li>Un seul membre du binôme dépose le PDF sur Nuage avec le bouton ci-dessous. Attendez la confirmation du dépôt avant de fermer l’onglet. Conservez tous les deux les fichiers ODT et .drawio pour la prochaine séance.</li></ol>
@@ -284,39 +259,4 @@ $('reset').onclick=()=>{
   if(!confirm('Effacer les réservations de cet exercice et repartir avec 120 places ?'))return;
   registre=[];sauvegarder();preparer('Nouvelle simulation · 120 places disponibles.');
 };
-const bilanForm=$('bilans');
-function clearBilan(){
-  $('summaryText').hidden=true;
-  $('summaryText').value='';
-  $('copyStatus').textContent='';
-}
-bilanForm.addEventListener('input',clearBilan);
-bilanForm.addEventListener('submit',async event=>{
-  event.preventDefault();
-  const blocs=[];
-  for(const block of bilanForm.querySelectorAll('.selfcheck')){
-    const name=block.querySelector('input[type=text]');
-    if(!name.value.trim()){
-      $('copyStatus').textContent='Indiquez les deux prénoms.';
-      name.focus();return;
-    }
-    const rows=[name.value.trim()];
-    for(const field of block.querySelectorAll('fieldset')){
-      const question=field.querySelector('legend').textContent;
-      rows.push(question+' — '+field.querySelector(':checked').value);
-    }
-    blocs.push(rows.join('\n'));
-  }
-  const text=blocs.join('\n\n');
-  const area=$('summaryText');
-  area.value=text;area.hidden=false;
-  try{
-    await navigator.clipboard.writeText(text);
-    if(area.value===text)$('copyStatus').textContent='Bilans copiés. Collez-les dans Writer avec Ctrl + V.';
-  }catch{
-    if(area.value!==text)return;
-    area.focus();area.select();
-    $('copyStatus').textContent='Le texte est sélectionné. Copiez-le avec Ctrl + C, puis collez-le dans Writer avec Ctrl + V.';
-  }
-});
 </script></body></html>
