@@ -1,6 +1,7 @@
 """Tests isolés avec données fictives. Lancer python3 test_qcm.py."""
 import qcm,io,json,re,tempfile,urllib.parse,sqlite3,csv,secrets
 from pathlib import Path
+from contextlib import closing
 from concurrent.futures import ThreadPoolExecutor
 
 def simulate(path='/',p=None,token='',origin=None,method=None):
@@ -54,11 +55,11 @@ def run():
     assert act('close')==303 and send()[0]==403
     assert act('reopen')==303 and send()[0]==403
     assert act('delete',confirm='SUPPRIMER')==303
-    with sqlite3.connect(qcm.DB) as db:
+    with closing(sqlite3.connect(qcm.DB)) as db:
         assert not db.execute('select * from scores').fetchall()
     assert act('logout')==303 and 'Connexion enseignant' in get()
-    print('OK · connexion, CORS, 20 réponses, code, doublons, statistiques, 26 envois concurrents, CSV, suppression et déconnexion')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
         qcm.DB=Path(d)/'data'/'test.sqlite'
         run()
+    print('OK · connexion, CORS, 20 réponses, code, doublons, statistiques, 26 envois concurrents, CSV, suppression, déconnexion et nettoyage')
