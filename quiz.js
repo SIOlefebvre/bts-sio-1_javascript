@@ -4,26 +4,26 @@
   // Lorsque l'API Alwaysdata est activée, le serveur calcule lui-même les résultats.
   // Thème, question, choix A à C, clé, explication, instructions éventuelles, quatrième choix éventuel.
   const data = [
-    ["Types","25","Chaîne de caractères","Entier","Booléen","B","25 est un nombre entier écrit sans guillemets.","","Réel"],
-    ["Types","\"25\"","Chaîne de caractères","Entier","Réel","A","Les guillemets indiquent que les deux chiffres sont du texte.","","Booléen"],
-    ["Types","true (vrai) ou false (faux)","Entier","Chaîne de caractères","Booléen","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.","","Réel"],
-    ["Types","12,5","Entier","Chaîne de caractères","Réel","C","12,5 a une partie décimale non nulle. On utilise ici le type réel.","","Booléen"],
-    ["Types","\"0042\"","Entier","Réel","Chaîne de caractères","C","Les guillemets permettent de conserver le code du badge tel quel, avec les deux zéros au début.","","Booléen"],
+    ["Types","25","Chaîne de caractères (string)","Entier (integer)","Booléen (boolean)","B","25 est un nombre entier écrit sans guillemets.","","Réel (real)"],
+    ["Types","\"25\"","Chaîne de caractères (string)","Entier (integer)","Réel (real)","A","Les guillemets indiquent que les deux chiffres sont du texte.","","Booléen (boolean)"],
+    ["Types","true (vrai) ou false (faux)","Entier (integer)","Chaîne de caractères (string)","Booléen (boolean)","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.","","Réel (real)"],
+    ["Types","12,5","Entier (integer)","Chaîne de caractères (string)","Réel (real)","C","12,5 a une partie décimale non nulle. On utilise ici le type réel (real). En JavaScript, 12.5 et 25 sont tous les deux de type number.","","Booléen (boolean)"],
+    ["Types","\"0042\"","Entier (integer)","Réel (real)","Chaîne de caractères (string)","C","Les guillemets permettent de conserver le code du badge tel quel, avec les deux zéros au début.","","Booléen (boolean)"],
     ["Variables","Comment appelle-t-on l’opération qui consiste à donner une valeur à une variable ?","Une comparaison","Une affectation","Une déclaration de type","B","Une affectation enregistre une valeur dans une variable. Une comparaison produit un résultat vrai ou faux.",""],
-    ["Variables","La flèche ← se lit « reçoit ». Que vaut stock après ces deux instructions ?","3","12","9","C","On utilise la valeur actuelle de stock, soit 12. On calcule 12 − 3 puis on enregistre 9 dans stock.","stock ← 12\nstock ← stock − 3"],
-    ["Variables","Chaque billet coûte 8 €. Que vaut total à la fin de ces instructions ?","24","32","4","A","Le calcul de total utilise la quantité 3. Modifier ensuite la quantité ne relance pas le calcul.","quantite ← 3\ntotal ← 8 × quantite\nquantite ← 4"],
-    ["Conditions","À quoi sert la structure SI … ALORS … SINON ?","À répéter une instruction tant qu’un test est vrai","À choisir entre deux actions selon le résultat d’un test","À exécuter les deux actions l’une après l’autre","B","Si le test est vrai, seule la première branche est exécutée. Sinon, seule la seconde est exécutée.",""],
-    ["Conditions","La livraison est gratuite à partir de 50 € d’achat, 50 € compris. Quelle condition faut-il tester pour accorder la gratuité ?","montant > 50","montant = 50","montant ≥ 50","C","Le signe ≥ inclut 50 et tous les montants supérieurs.",""],
-    ["Conditions","Quel message ce programme affiche-t-il ?","Réservation acceptée","Les deux messages","Réservation refusée","C","La quantité demandée est supérieure au stock. Le test est faux, donc le programme exécute la branche SINON.","stock ← 3\ndemande ← 4\nSI demande ≤ stock ALORS\n  AFFICHER \"Réservation acceptée\"\nSINON\n  AFFICHER \"Réservation refusée\"\nFIN SI"],
-    ["Conditions","Pour se connecter, il faut que le compte soit actif et que le mot de passe soit correct. Quelle expression vérifie ces deux exigences ?","compteActif OU motDePasseCorrect","compteActif ET motDePasseCorrect","compteActif ET NON motDePasseCorrect","B","ET impose que les deux conditions soient vraies. Avec OU, une seule suffirait.",""],
-    ["Boucles","Combien de fois le programme affiche-t-il « Bienvenue » ? Les deux bornes sont incluses.","3 fois","5 fois","4 fois","C","La variable i prend successivement les valeurs 2, 3, 4 et 5. On affiche le message une fois par valeur.","POUR i DE 2 À 5\n  AFFICHER \"Bienvenue\"\nFIN POUR"],
-    ["Boucles","On connaît la première note saisie. Si elle est invalide, il faut en demander une autre, autant de fois que nécessaire. Quelle structure convient le mieux ?","TANT QUE la note est invalide","SI la note est invalide, sans boucle","POUR i DE 1 À 3","A","La boucle TANT QUE s’arrête lorsque sa condition devient fausse. Une note valide met donc fin aux demandes.",""],
-    ["Boucles","Que vaut total à la fin de cette boucle ? Les valeurs de 1 à 3 sont incluses.","6","11","7","B","On part de 5 et on ajoute 2 à chaque tour. Les valeurs successives sont 7, 9 puis 11.","total ← 5\nPOUR i DE 1 À 3\n  total ← total + 2\nFIN POUR"],
-    ["Boucles","Que se passe-t-il quand on exécute ces instructions ?","Le message ne s’affiche jamais","Le message s’affiche trois fois","Le message se répète indéfiniment","C","La valeur de places reste égale à 3. Le test reste donc vrai à chaque tour.","places ← 3\nTANT QUE places > 0\n  AFFICHER \"Place disponible\"\nFIN TANT QUE"],
-    ["Tableaux","La première case du tableau a pour indice 0. Quelle valeur contient notes[1] ?","15","12","9","A","Les indices 0, 1 et 2 correspondent respectivement aux valeurs 12, 15 et 9.","notes ← [12, 15, 9]"],
-    ["Tableaux","Les indices commencent à 0. Quelle instruction remplace uniquement le prénom Léo par Lina ?","prenoms[0] ← \"Lina\"","prenoms[1] ← \"Lina\"","prenoms[2] ← \"Lina\"","B","Léo occupe la deuxième case, à l’indice 1. L’affectation modifie uniquement cette case.","prenoms ← [\"Ana\", \"Léo\", \"Sam\"]"],
-    ["Fonctions","Dans cette fonction, quel est le rôle de quantite ?","C’est le nom de la fonction","C’est le résultat renvoyé","C’est un paramètre qui reçoit une valeur lors de l’appel","C","Le nom de la fonction est prixTotal. Lors de l’appel prixTotal(3), le paramètre quantite reçoit 3.","FONCTION prixTotal(quantite)\n  RENVOYER 8 × quantite\nFIN FONCTION"],
-    ["Fonctions","Qu’affiche ce programme ?","24 puis 26","24 uniquement","26 uniquement","C","La fonction renvoie 24 sans l’afficher. Le programme ajoute 2 à cette valeur et seule l’instruction AFFICHER produit un affichage.","FONCTION prixTotal(quantite)\n  RENVOYER 8 × quantite\nFIN FONCTION\n\nmontant ← prixTotal(3)\nAFFICHER montant + 2"]
+    ["Variables","Le signe = se lit ici « reçoit ». On calcule d’abord ce qui est à droite du signe, puis on range le résultat dans la variable à gauche.\nQue vaut stock après ces deux instructions ?","3","12","9","C","On utilise la valeur actuelle de stock, soit 12. On calcule 12 − 3 puis on enregistre 9 dans stock.","stock = 12\nstock = stock - 3"],
+    ["Variables","Chaque billet coûte 8 €. Le symbole * indique une multiplication. Que vaut total à la fin de ces instructions ?","24","32","4","A","Le calcul de total utilise la quantité 3. Modifier ensuite la quantité ne relance pas le calcul.","quantite = 3\ntotal = 8 * quantite\nquantite = 4"],
+    ["Conditions","Un opérateur de comparaison permet de comparer deux valeurs. Que signifie le test age < 18 ?","L’âge est inférieur ou égal à 18 ans","L’âge est strictement inférieur à 18 ans","L’âge est supérieur à 18 ans","B","Avec <, 18 est exclu. Avec <=, 18 est inclus. Par exemple, pour une personne de 18 ans, age < 18 est faux et age <= 18 est vrai.",""],
+    ["Conditions","Une instruction if (« si ») vérifie une condition. Si elle est vraie, le programme exécute l’action prévue. Sinon, il passe au else (« sinon »).\n\nLa livraison coûte 5 €. Elle est gratuite à partir de 50 € d’achat, 50 € compris. Quelle condition faut-il mettre à la place des points d’interrogation ?","montant > 50","montant <= 50","montant >= 50","C","Le signe >= signifie « supérieur ou égal à ». Pour 50 €, le test est vrai. Avec >, un achat de 50 € ne donnerait pas droit à la livraison gratuite.","SI ??? ALORS\n  livraison = 0\nSINON\n  livraison = 5\nFIN SI"],
+    ["Conditions","Dans cet exemple, SI correspond à if et SINON à else. Quel message le programme affiche-t-il ?","Réservation acceptée","Les deux messages","Réservation refusée","C","La quantité demandée est supérieure au stock. Le test est faux, donc le programme exécute la branche SINON.","stock = 3\ndemande = 4\nSI demande <= stock ALORS\n  AFFICHER \"Réservation acceptée\"\nSINON\n  AFFICHER \"Réservation refusée\"\nFIN SI"],
+    ["Conditions","La connexion est autorisée seulement si le compte est actif et si le mot de passe est correct. Quelle condition applique cette règle ?","Le compte est actif OU le mot de passe est correct","Le compte est actif ET le mot de passe est correct","Le compte est actif, quel que soit le mot de passe","B","ET impose que les deux conditions soient vraies. Avec OU, une seule suffirait.",""],
+    ["Boucles","La boucle for (« pour ») répète les instructions pour chaque valeur de i. Ici, i commence à 2 et augmente de 1 à chaque tour, jusqu’à 5 inclus.\nCombien de fois le programme affiche-t-il « Bienvenue » ?","3 fois","5 fois","4 fois","C","La variable i prend successivement les valeurs 2, 3, 4 et 5. On affiche le message une fois par valeur.","POUR i DE 2 À 5\n  AFFICHER \"Bienvenue\"\nFIN POUR"],
+    ["Boucles","Une note doit être comprise entre 0 et 20. Si la note saisie est invalide, le programme doit la redemander autant de fois que nécessaire. Quelle structure convient le mieux ?","Une boucle while (« tant que ») qui redemande la note tant qu’elle est invalide","Un test if (« si ») qui redemande la note une seule fois si elle est invalide","Une boucle for (« pour ») qui redemande la note exactement trois fois","A","La boucle TANT QUE s’arrête lorsque sa condition devient fausse. Une note valide met donc fin aux demandes.",""],
+    ["Boucles","Que vaut total à la fin de cette boucle for (« pour ») ? Les valeurs de 1 à 3 sont incluses.","6","11","7","B","On part de 5 et on ajoute 2 à chaque tour. Les valeurs successives sont 7, 9 puis 11.","total = 5\nPOUR i DE 1 À 3\n  total = total + 2\nFIN POUR"],
+    ["Boucles","Une boucle while (« tant que ») vérifie sa condition avant chaque tour. Si la condition est vraie, elle exécute les instructions de la boucle, puis revient au test.\nQue se passe-t-il ici ?","Le message ne s’affiche jamais","Le message s’affiche trois fois","Le message se répète indéfiniment","C","La valeur de places reste égale à 3. Le test reste donc vrai à chaque tour.","places = 3\nTANT QUE places > 0\n  AFFICHER \"Place disponible\"\nFIN TANT QUE"],
+    ["Tableaux","Le nombre entre crochets indique la position d’une valeur dans le tableau. On l’appelle l’indice. La première case a pour indice 0. Ici, notes[0] vaut donc 12.\nQuelle valeur contient notes[1] ?","15","12","9","A","Les indices 0, 1 et 2 correspondent respectivement aux valeurs 12, 15 et 9.","notes = [12, 15, 9]"],
+    ["Tableaux","Les indices commencent à 0. Quelle instruction remplace uniquement le prénom Léo par Lina ?","prenoms[0] = \"Lina\"","prenoms[1] = \"Lina\"","prenoms[2] = \"Lina\"","B","Léo occupe la deuxième case, à l’indice 1. L’affectation modifie uniquement cette case.","prenoms = [\"Ana\", \"Léo\", \"Sam\"]"],
+    ["Fonctions","Dans cette fonction, quel est le rôle de quantite ?","C’est le nom de la fonction","C’est le résultat renvoyé","C’est un paramètre qui reçoit une valeur lors de l’appel de la fonction","C","Le nom de la fonction est prixTotal. Lors de l’appel prixTotal(3), le paramètre quantite reçoit 3.","FONCTION prixTotal(quantite)\n  RENVOYER 8 * quantite\nFIN FONCTION"],
+    ["Fonctions","Qu’affiche ce programme ?","24 puis 26","24 uniquement","26 uniquement","C","La fonction renvoie 24 sans l’afficher. Le programme ajoute 2 à cette valeur et seule l’instruction AFFICHER produit un affichage.","FONCTION prixTotal(quantite)\n  RENVOYER 8 * quantite\nFIN FONCTION\n\nmontant = prixTotal(3)\nAFFICHER montant + 2"]
   ];
   function promptBlock(parent,d){
     parent.textContent=d[1];
@@ -49,7 +49,7 @@
       heading.style.cursor='pointer';
       heading.textContent=(i<5?'1 · '+d[1]:(i-3)+' · '+d[0])+' — '+(answer==='NSP'?'Je ne sais pas':answer===d[5]?'Réponse juste':'À revoir');
       const question=document.createElement('div');
-      if(i>=5)promptBlock(question,d);
+      if(i>=5){question.style.whiteSpace='pre-line';promptBlock(question,d);}
       const feedback=document.createElement('div');
       feedback.className='note';
       feedback.textContent=(answer===d[5]?'':('Votre réponse : '+(answer==='NSP'?'Je ne sais pas':answer==='D'?d[8]:d[2+choices.indexOf(answer)])+'\n'))+
@@ -73,7 +73,7 @@
     for (const section of ['start','quiz','result']) $(section).classList.toggle('hidden', section !== id);
     window.scrollTo({top:0,behavior:'instant'});
   }
-  const types=['Entier','Réel','Chaîne de caractères','Booléen'];
+  const types=['Entier (integer)','Réel (real)','Chaîne de caractères (string)','Booléen (boolean)'];
   function matchTypes(){
     $('question').textContent='Associez chaque valeur à son type. Un même type peut servir plusieurs fois.';
     data.slice(0,5).forEach((row,i)=>{
@@ -85,7 +85,7 @@
       value.style.cssText='font-size:1.05rem;font-weight:700;color:#18344c;flex:1 1 270px';
       value.textContent=row[1];
       const select=document.createElement('select');
-      select.style.cssText='font:inherit;padding:6px;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white;width:16rem;max-width:100%';
+      select.style.cssText='font:inherit;padding:6px;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white;width:20rem;max-width:100%';
       select.setAttribute('aria-label','Type de '+row[1]);
       select.add(new Option('Choisir un type…',''));
       // Le serveur historique accepte uniquement A, B, C et NSP.
