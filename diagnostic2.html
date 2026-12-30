@@ -22,6 +22,12 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 .report{max-width:100%}.report th{text-align:left}
 @media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.panel{padding:14px}.report td,.report th{padding:5px;font-size:.88rem}}
 @media print{header,footer,.button,button,.interactive,details{display:none}.panel{box-shadow:none;padding:8px;break-inside:avoid}.ticket,.ticket b,.ticket h2,.hero,.hero p{color:black;background:white}}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:12px 0}
+.counts span{padding:10px;background:white;border-radius:8px;color:#214c67}
+.counts b{display:block;font-size:1.55rem;font-variant-numeric:tabular-nums}
+#remaining{color:#176348}#fill{width:100%;accent-color:#327a68}
+.scroll{overflow-x:auto}.scroll table{width:100%;font-variant-numeric:tabular-nums}
+#message{font-weight:650;color:#175e4e}
 </style></head><body>
 <header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Mini-TP</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
 <div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Travail individuel · 45 à 55 min</div>
@@ -34,55 +40,68 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 </section>
 <aside class="ticket">
 <h2>La demande du cinéma des Alpes</h2>
-<p>Le cinéma des Alpes souhaite proposer un guichet de réservation en ligne. La salle peut accueillir <strong>120 spectateurs</strong>. Les réservations pour la séance de 20 h viennent d’ouvrir. Les <strong>120 places</strong> sont donc disponibles.</p>
+<p>Le cinéma des Alpes souhaite proposer un guichet de réservation en ligne. La salle peut accueillir <strong>120 spectateurs</strong>. Les réservations pour la séance de 20 h viennent d’ouvrir. Au départ, les <strong>120 places</strong> sont disponibles. Toutes les demandes concernent cette même séance.</p>
 <p><strong>Comment le client réserve-t-il ses places ?</strong></p>
 <ol>
 <li>Il saisit le nombre de places qu’il souhaite réserver. Ce nombre doit être entier.</li>
 <li>Il choisit le tarif pour l’ensemble du groupe. Si le client coche la case « Tarif étudiant », chaque place coûte <strong>6 €</strong>. S’il la laisse décochée, chaque place coûte <strong>9 €</strong> (plein tarif).</li>
 </ol>
-<p><strong>Que doit afficher le guichet ?</strong></p>
+<p><strong>Que se passe-t-il ensuite ?</strong></p>
 <ul>
-<li>Pour toute demande de <strong>1 à 120 places</strong>, le guichet affiche le montant total à payer pour le groupe.</li>
-<li>Si le client demande <strong>moins d’une place</strong>, le guichet refuse la réservation et lui indique qu’il doit réserver au moins une place.</li>
-<li>Si le client demande <strong>plus de 120 places</strong>, le guichet refuse la réservation et précise que la salle compte 120 places.</li>
+<li>Le guichet vérifie qu’il reste assez de places pour tout le groupe. Si la quantité est valide, il affiche le montant à payer. À ce stade, aucune place n’est réservée.</li>
+<li>Lorsque le client confirme, le guichet enregistre la réservation dans un registre. Chaque réservation reçoit un numéro unique. Le registre indique aussi le nombre de places, le tarif et le montant total.</li>
+<li>Le guichet retire alors les places réservées du nombre de places disponibles. Le client suivant voit ce nouveau nombre.</li>
+<li>Si la quantité est inférieure à 1 ou dépasse le nombre de places restantes, le guichet explique le refus. Il n’enregistre rien et le nombre de places disponibles ne change pas.</li>
 </ul>
+<p><strong>Exemple.</strong> Une famille réserve 4 places. Il en reste 116. Un autre client réserve ensuite 2 places. Il en reste maintenant 114. La salle compte toujours 120 sièges.</p>
 </aside>
 <section class="panel"><h2>1. Analyse du besoin</h2>
 <p>Imaginez que vous tenez la caisse. Un groupe demande trois places au tarif étudiant. En trois ou quatre phrases, expliquez qui utilise le guichet, ce que cette personne lui demande et la réponse qu’elle attend. Montrez le calcul pour ce groupe.</p>
-<p>Que doit faire le guichet si une association souhaite réserver 130 places pour la même séance ?</p></section>
+<p>Le groupe confirme sa réservation. Combien reste-t-il de places ? Une association demande ensuite 118 places. Que lui répond le guichet et pourquoi ?</p></section>
 <section class="panel"><h2>2. Identification des données</h2>
 <p>Créez un tableau de quatre colonnes dans Writer. Prévoyez une ligne par donnée utile à la réservation. Distinguez ce que le client saisit, ce que le cinéma connaît déjà et ce que le programme doit calculer.</p>
-<div class="columns"><span>Nom de la variable</span><span>Type</span><span>Rôle</span><span>Exemple de valeur</span></div>
-<p>Choisissez des noms explicites. Dans la colonne « Rôle », expliquez d’où vient la donnée et à quoi elle sert.</p>
+<div class="columns"><span>Nom de la donnée</span><span>Type</span><span>Rôle</span><span>Exemple de valeur</span></div>
+<p>Dans la colonne « Rôle », précisez ce qui reste fixe pendant la séance et ce qui change après chaque réservation. Distinguez notamment la capacité de la salle et le nombre de places disponibles. Quelles informations faut-il garder pour retrouver une réservation ?</p>
 <details><summary>Un exemple pour comprendre les colonnes</summary><p>Dans une bibliothèque, <code>nombreLivres</code> pourrait être un entier (integer). Il indique combien de livres un lecteur veut emprunter. Une valeur possible est 3.</p><p>Pour la billetterie, pensez aussi au booléen (boolean), qui peut représenter un choix oui ou non.</p></details></section>
 <section class="panel"><h2>3. Règles de gestion</h2>
 <p>Écrivez les règles que le cinéma impose au guichet. Utilisez des phrases courtes, par exemple « Si …, alors … ». Précisez quand refuser, quel tarif appliquer et comment obtenir le total.</p>
-<p>Vérifiez que vos règles permettent de décider quoi faire si une association souhaite réserver toute la salle, soit 120 places.</p></section>
+<p>Précisez à quel moment le guichet ajoute une ligne au registre. Comment calcule-t-il le nombre de places restantes ? Que se passe-t-il si le groupe prend exactement les dernières places ?</p></section>
 <section class="panel"><h2>4. Conception de l’algorithme</h2>
 <p>Rédigez une liste numérotée d’instructions en français. Partez de la saisie du client et allez jusqu’au message affiché. Indiquez clairement quand le traitement s’arrête en cas de refus. Vous n’avez pas à écrire de JavaScript.</p>
-<p>Relisez vos instructions comme si vous deviez les exécuter à la main. Utilisez les noms choisis dans votre tableau.</p>
+<p>Décrivez aussi ce qui se passe après la confirmation. Utilisez les noms de votre tableau. Imaginez ensuite l’arrivée du client suivant. Quelle valeur doit-il retrouver ?</p>
 <details class="interactive"><summary>Après rédaction · Vérifier l’ordre des actions</summary>
-<p>La saisie est terminée. Le cinéma souhaite contrôler la demande avant de choisir le prix. Utilisez les flèches pour ordonner ces quatre actions, puis comparez avec votre liste.</p>
+<p>La saisie est terminée. Le cinéma souhaite contrôler la demande avant de choisir le prix. Utilisez les flèches pour ordonner ces six actions, puis comparez avec votre liste.</p>
 <ol id="actions"></ol><button id="verify" type="button">Vérifier l’ordre</button><p id="feedback" aria-live="polite"></p></details></section>
 <section class="panel"><h2>5. Préparation et réalisation des tests</h2>
 <h3>A. Prévoir les résultats dans Writer</h3>
-<p>Créez un second tableau avec les quatre colonnes suivantes. Chaque essai est indépendant. Au début de chaque test, les 120 places de la salle sont disponibles.</p>
-<div class="columns"><span>Situation testée</span><span>Résultat attendu</span><span>Résultat obtenu</span><span>Conforme ?</span></div>
-<p>Remplissez les deux premières colonnes pour les cinq situations ci-dessous. Prévoyez le montant à payer ou le motif du refus en suivant votre algorithme.</p>
-<ul><li>0 place au plein tarif</li><li>3 places au plein tarif</li><li>3 places au tarif étudiant</li><li>120 places au plein tarif</li><li>121 places au tarif étudiant</li></ul>
+<p>Créez un second tableau avec les quatre colonnes suivantes. <strong>Les demandes se suivent dans l’ordre indiqué.</strong> Commencez avec 120 places, puis repartez à chaque ligne du nombre de places restantes à la ligne précédente.</p>
+<div class="columns"><span>Demande</span><span>Résultat attendu</span><span>Résultat obtenu</span><span>Conforme ?</span></div>
+<p>Remplissez les deux premières colonnes avant d’ouvrir le simulateur. Pour chaque demande, indiquez le montant ou le motif du refus, le nombre de places restantes et le numéro de réservation si elle est acceptée. La première réservation porte le n° 1.</p>
+<ol><li>0 place au plein tarif</li><li>3 places au tarif étudiant</li><li>3 places au tarif étudiant pour un autre groupe</li><li>110 places au plein tarif pour une association</li><li>5 places au plein tarif</li><li>4 places au tarif étudiant</li><li>1 place au plein tarif</li></ol>
+<details><summary>Besoin d’aide pour suivre les calculs ?</summary><p>Sur un brouillon, notez le nombre de places avant la demande. Si le groupe obtient ses places, soustrayez la quantité réservée. Sinon, recopiez la valeur précédente. Vérifiez à chaque étape que le nombre de places réservées ajouté au nombre de places disponibles donne 120.</p></details>
 <h3>B. Comparer avec le simulateur</h3>
 <div class="interactive box">
-<label><input type="checkbox" id="ready">J’ai écrit les cinq résultats attendus dans mon document.</label>
+<label><input type="checkbox" id="ready">J’ai écrit les sept résultats attendus dans mon document.</label>
 <p><button type="button" disabled id="open">Ouvrir le simulateur</button></p>
 <div id="lab" hidden>
-<div class="row"><label>Nombre de places <input type="number" step="1" id="qty" value="0"></label>
+<h3>Guichet · Séance de 20 h</h3>
+<div class="counts"><span>Capacité<b>120</b></span><span>Réservées<b id="sold">0</b></span><span>Disponibles<b id="remaining">120</b></span><span>Recette<b id="revenue">0 €</b></span></div>
+<progress id="fill" max="120" value="0" aria-label="Places réservées"></progress>
+<p>Saisissez chaque demande dans l’ordre. Confirmez chaque demande acceptée une seule fois. En cas de refus, notez le message et passez à la suivante.</p>
+<div class="row"><label>Nombre de places <input type="number" step="1" id="qty" placeholder="Quantité"></label>
 <label><input type="checkbox" id="student">Tarif étudiant</label></div>
 <output for="qty student" id="sim" aria-live="polite"></output>
-<button type="button" class="secondary" id="record">Ajouter cet essai à l’historique</button>
-<table id="history" class="report" hidden><caption>Vos essais sur cette page</caption><thead><tr><th>Places</th><th>Tarif</th><th>Résultat</th></tr></thead><tbody id="rows"></tbody></table>
-<p id="message" class="muted" aria-live="polite"></p></div></div>
-<p>Reproduisez les cinq demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorithme si nécessaire.</p>
-<details><summary>Deux anomalies à repérer pendant la relecture</summary><p>Une première version refuse une réservation de 120 places. Une autre facture 6 € pour trois places étudiantes. Pour chaque anomalie, retrouvez le test qui la révèle et vérifiez que vos instructions évitent cette erreur.</p></details>
+<button type="button" disabled id="record">Confirmer la réservation</button>
+<p id="message" role="status"></p>
+<h3>Registre des réservations confirmées</h3>
+<p id="empty">Aucune réservation enregistrée.</p>
+<div class="scroll"><table id="history" class="report" hidden><thead><tr><th>N°</th><th>Places</th><th>Tarif par place</th><th>Total</th><th>Places restantes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="storage" class="muted">Les réservations fictives sont conservées dans cet onglet, même si vous actualisez la page. Aucun envoi au cinéma ou à l’enseignant.</p>
+<button type="button" id="reset" class="secondary">Recommencer avec 120 places</button>
+</div></div>
+<p>Reproduisez les sept demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorithme si nécessaire.</p>
+<p><strong>Contrôle final.</strong> Dans Writer, indiquez le nombre de réservations enregistrées, le nombre de places vendues et la recette totale. Vérifiez ces trois résultats en additionnant les lignes du registre. Pourquoi celui-ci ne contient-il pas sept lignes ?</p>
+<details><summary>Deux erreurs à rechercher dans votre raisonnement</summary><p>Que se passerait-il si le guichet comparait toujours la demande à 120 ? Et s’il retirait les places dès la saisie, avant la confirmation ? Donnez un exemple pour chaque erreur.</p></details>
 <details><summary>Si vous avez terminé en avance · Deux tarifs dans une commande</summary><p>Le cinéma souhaite accepter deux places au plein tarif et trois au tarif étudiant dans une même commande. Décrivez les changements à apporter aux données, au contrôle de capacité et au calcul du prix. Prévoyez le résultat à la main.</p></details></section>
 <section class="panel"><h2>6. Bilan personnel</h2>
 <p>En quelques phrases, décrivez une difficulté ou un choix qui vous a fait hésiter. Quel test a confirmé ou changé votre raisonnement ? Quelle notion aimeriez-vous retravailler avant de programmer ?</p></section>
@@ -96,8 +115,8 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const actions=['Contrôler la quantité. En cas de refus, expliquer pourquoi et arrêter le traitement.','Choisir le prix unitaire selon le tarif.','Multiplier le nombre de places par le prix unitaire.','Afficher le total obtenu.'];
-const order=[2,3,1,0];
+const actions=['Comparer la demande aux places disponibles et vérifier qu’elle est positive. En cas de refus, expliquer pourquoi et arrêter le traitement.','Choisir le prix unitaire selon le tarif.','Multiplier le nombre de places par le prix unitaire.','Afficher le total et attendre la confirmation du client.','Après confirmation, enregistrer la réservation avec son numéro.','Mettre à jour le nombre de places disponibles et afficher le numéro de la réservation enregistrée.'];
+const order=[2,4,3,1,5,0];
 function draw(){
   $('actions').replaceChildren();
   order.forEach((v,i)=>{
@@ -125,43 +144,94 @@ $('verify').onclick=()=>{
   $('feedback').textContent=i<0?'Ordre correct. Vérifiez maintenant le cas du refus dans votre document.':[
     'Quelle action évite de calculer le prix d’une demande impossible ?',
     'Quelle information manque encore pour faire la multiplication ?',
-    'Avez-vous calculé le montant avant de l’afficher ?'
+    'Avez-vous calculé le montant avant de l’afficher ?',
+    'Le client doit pouvoir vérifier le montant avant de confirmer.',
+    'Le numéro doit être enregistré avant d’être affiché.'
   ][i];
 };
 const capacite=120;
-function result(n,student){
-  if(!Number.isSafeInteger(n))return 'Saisissez un nombre entier de places.';
-  if(n<1)return 'Refus · il faut au moins une place.';
-  if(n>capacite)return 'Refus · la salle compte '+capacite+' places.';
-  const price=student?6:9;
-  return n+' × '+price+' € = '+n*price+' €';
+const cle='cinema-alpes-seance-20h-v1';
+const tarif=etudiant=>etudiant?6:9;
+let registre=[];
+function stockageIndisponible(){
+  $('storage').textContent='Le navigateur ne permet pas la sauvegarde dans cet onglet. Notez vos résultats avant de quitter ou d’actualiser la page.';
+}
+function sauvegarder(){
+  try{
+    if(registre.length)sessionStorage.setItem(cle,JSON.stringify(registre));
+    else sessionStorage.removeItem(cle);
+  }catch{stockageIndisponible()}
+}
+function charger(){
+  try{
+    const lignes=JSON.parse(sessionStorage.getItem(cle)||'[]');
+    let libres=capacite;
+    if(!Array.isArray(lignes)||lignes.length>capacite)return;
+    for(const ligne of lignes){
+      if(!ligne||!Number.isSafeInteger(ligne.n)||ligne.n<1||ligne.n>libres||typeof ligne.etudiant!=='boolean')return;
+      libres-=ligne.n;
+    }
+    registre=lignes;
+  }catch{stockageIndisponible()}
+}
+function disponibles(){
+  return capacite-registre.reduce((total,r)=>total+r.n,0);
+}
+function afficherRegistre(){
+  const rows=$('rows');
+  rows.replaceChildren();
+  let libres=capacite,recette=0;
+  registre.forEach(({n,etudiant},i)=>{
+    const prix=tarif(etudiant),total=n*prix;
+    libres-=n;recette+=total;
+    const row=rows.insertRow();
+    for(const item of [i+1,n,(etudiant?'Étudiant':'Plein')+' · '+prix+' €',total+' €',libres])row.insertCell().textContent=item;
+  });
+  $('remaining').textContent=libres;
+  $('sold').textContent=$('fill').value=capacite-libres;
+  $('revenue').textContent=recette+' €';
+  $('empty').hidden=registre.length>0;
+  $('history').hidden=$('reset').disabled=!registre.length;
+}
+function verifier(){
+  const n=$('qty').valueAsNumber,etudiant=$('student').checked,libres=disponibles();
+  if(!Number.isSafeInteger(n))return {message:'Saisissez un nombre entier de places.'};
+  if(n<1)return {message:'Refus · il faut au moins une place.'};
+  if(libres===0)return {message:'Refus · la séance est complète.'};
+  if(n>libres)return {message:'Refus · '+(libres===1?'il reste une seule place.':'il ne reste que '+libres+' places.')};
+  const prix=tarif(etudiant);
+  return {reservation:{n,etudiant},message:n+' × '+prix+' € = '+n*prix+' € à payer'};
 }
 function simulate(){
-  const n=$('qty').valueAsNumber;
-  $('sim').textContent=result(n,$('student').checked);
-  $('sim').dataset.error=String(!Number.isSafeInteger(n)||n<1||n>capacite);
-  $('record').disabled=!Number.isSafeInteger(n);
+  const test=verifier();
+  $('sim').textContent=test.message;
+  $('sim').dataset.error=String(!test.reservation && ($('qty').value!=='' || $('qty').validity.badInput));
+  $('record').disabled=!test.reservation;
   $('message').textContent='';
 }
-$('ready').checked=false;
+function preparer(message){
+  $('qty').value='';$('student').checked=false;
+  afficherRegistre();simulate();
+  $('message').textContent=message;
+  $('qty').focus();
+}
+$('ready').checked=false;$('open').disabled=true;
 $('ready').onchange=()=>{$('open').disabled=!$('ready').checked};
 $('open').onclick=()=>{
   if(!$('ready').checked)return;
   $('lab').hidden=false;$('ready').disabled=true;$('open').hidden=true;
-  simulate();$('qty').focus();
+  charger();preparer(registre.length?'Registre restauré. Pour reprendre au début, utilisez le bouton « Recommencer ».':'');
 };
 $('qty').oninput=$('student').onchange=simulate;
-const saved=new Set();
 $('record').onclick=()=>{
-  const n=$('qty').valueAsNumber,student=$('student').checked;
-  if(!Number.isSafeInteger(n))return;
-  const key=n+'-'+student;
-  if(saved.has(key)){$('message').textContent='Cet essai figure déjà dans le tableau.';return}
-  saved.add(key);
-  const row=$('rows').insertRow();
-  for(const item of [n,student?'Étudiant':'Plein tarif',result(n,student)])row.insertCell().textContent=item;
-  $('history').hidden=false;
-  $('message').textContent='Essai ajouté. L’historique disparaît à la fermeture ou à l’actualisation de la page.';
+  const {reservation}=verifier();
+  if(!reservation){simulate();return}
+  registre.push(reservation);sauvegarder();
+  preparer('Réservation n° '+registre.length+' confirmée · '+reservation.n*tarif(reservation.etudiant)+' €.'+(disponibles()===0?' Séance complète.':''));
+};
+$('reset').onclick=()=>{
+  if(!confirm('Effacer les réservations de cet exercice et repartir avec 120 places ?'))return;
+  registre=[];sauvegarder();preparer('Nouvelle simulation · 120 places disponibles.');
 };
 draw();
 </script></body></html>
