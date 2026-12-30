@@ -3,258 +3,152 @@
 <title>Mini-TP · Concevoir une billetterie — BTS SIO</title>
 <link rel="stylesheet" href="style.css">
 <style>
-[hidden]{display:none!important}.hero{padding:18px 0}.hero h1{font-size:clamp(1.45rem,4vw,2rem)}
-main.wrap{max-width:900px}pre{overflow-wrap:anywhere;line-height:1.55;border-left:4px solid #327a68}
-select,.num{font:inherit;padding:7px;max-width:100%;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white}
-.num{width:7rem}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-fieldset{border:0;margin:0;padding:0;min-width:0}summary{cursor:pointer;font-weight:650;color:#214c67}
-details{padding:10px 0;border-bottom:1px solid #dee5ec;overflow-wrap:anywhere}
-h2:focus{outline:none}.meter{margin:8px 0 16px}.actions{display:flex;flex-wrap:wrap;gap:10px}
-#progress{font-size:.92rem;color:#255872}.panel{padding:clamp(14px,3vw,26px)}
-@media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.nav a{font-size:.82rem;padding:5px}.report td,.report th{padding:6px}}
-textarea{font:inherit;padding:12px;display:block;width:100%;border:1px solid #879bab;border-radius:8px;margin:6px 0 18px;resize:vertical}
-.ticket{background:#18344c;color:white;border-radius:12px;padding:18px 22px;margin-bottom:16px}
-.ticket .line{border-top:1px dashed #92abba;margin-top:12px;padding-top:12px}
-.ticket b{color:#b4efda}.ticket p{margin:4px 0}
-#steps{display:flex;gap:4px;margin-bottom:12px}#steps span{height:6px;border-radius:3px;background:#d6e0e6;flex:1}
-#steps .done{background:#327a68}#steps .active{background:#39839b}
-.box{padding:12px;background:#f3f6f8;border-radius:8px;margin:10px 0}
-.box select{width:100%;margin-top:5px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-#order{padding:0;list-style:none}#order button{padding:5px 12px}
-#order b{flex:1;min-width:120px}#order .line{flex-wrap:nowrap}
-#sim{background:#e5f5ef;color:#124c3a;font-size:1.15rem;font-weight:700;display:block;padding:12px;border-radius:6px;margin-top:12px}
-p{overflow-wrap:anywhere}#err{color:#963326}.hint{color:#405467;font-size:.95rem}
-@media print{header,.hero,footer,#steps,.actions,#progress,.ticket{display:none!important}.panel{box-shadow:none;border:0}}
+[hidden]{display:none!important}
+main.wrap{max-width:940px}.hero{padding:22px 0}.hero h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+.ticket{background:#18344c;color:white;border-radius:12px;padding:18px 22px;margin-bottom:18px}
+.ticket h2{color:#b4efda;margin:0;font-size:1.15rem}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.ticket .row{border-top:1px dashed #92abba;padding-top:12px}.ticket b{color:#b4efda}
+h3{font-size:1.05rem;color:#214c67}summary{cursor:pointer;color:#215671;font-weight:650}
+details{border-top:1px solid #dee5ec;padding:12px 0}section{scroll-margin-top:100px}
+.panel p{margin:8px 0 12px}.panel li{margin:6px 0}.panel code{overflow-wrap:anywhere}
+.columns{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0}.columns span{flex:1 1 124px;padding:9px;background:#e6eff5;color:#18344c;font-weight:650;font-size:.95rem}
+.box{padding:14px;background:#f3f6f8;border-radius:8px;margin:12px 0}
+input[type=number]{font:inherit;width:7rem;padding:6px;border:1px solid #879bab;border-radius:6px}
+input[type=checkbox]{accent-color:#246585;margin-right:8px}
+output{background:#ddf4e9;color:#124c3a;font-size:1.12rem;font-weight:700;display:block;padding:12px;border-radius:6px;margin:12px 0}
+output[data-error=true]{background:#fff0d9;color:#7a400c}
+#actions{list-style:none;padding:0}#actions span{flex:1}#actions .row{flex-wrap:nowrap;gap:6px}#actions button{padding:4px 11px}
+.report{max-width:100%}.report th{text-align:left}
+@media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.panel{padding:14px}.report td,.report th{padding:5px;font-size:.88rem}}
+@media print{header,footer,.button,button,.interactive,details{display:none}.panel{box-shadow:none;padding:8px;break-inside:avoid}.ticket,.ticket b,.ticket h2,.hero,.hero p{color:black;background:white}}
 </style></head><body>
 <header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Mini-TP</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
-
-<div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Mini-TP · 35 à 45 min</div><h1>Concevoir une billetterie de cinéma</h1></div></div>
+<div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Travail individuel · 45 à 55 min</div>
+<h1>Concevoir une billetterie de cinéma</h1><p>Votre mission est de préparer un document qu’un autre développeur pourra utiliser pour programmer le guichet.</p></div></div>
 <main class="wrap main">
-<aside class="ticket" aria-label="Demande du cinéma">
-<strong>Le cinéma des Alpes · Séance de 20 h</strong>
-<p>« Il nous reste 10 places. Pour chaque demande, indiquez le montant à payer ou expliquez pourquoi la réservation est impossible. »</p>
-<div class="line"><span>Plein tarif <b>9 €</b></span><span>Tarif étudiant <b>6 €</b></span><span>Places disponibles <b>10</b></span></div>
-</aside>
-<div id="progress"></div><div id="steps" aria-hidden="true"></div>
-<form id="tp" class="panel" autocomplete="off">
-<noscript>Activez JavaScript dans votre navigateur pour utiliser le simulateur.</noscript>
-<section>
-<h2 tabindex="-1">1. Comment feriez-vous au guichet ?</h2>
-<p>Un groupe demande trois places au tarif étudiant. Imaginez que vous êtes à la caisse. Écrivez ce que vous feriez, dans l’ordre, avec vos propres mots. Vous n’avez aucune ligne de code à écrire.</p>
-<p>Une commande porte sur un seul tarif et sur un nombre entier de places. Il faut réserver au moins une place. Chaque demande est indépendante et démarre avec 10 places disponibles.</p>
-<label>Quelles informations devez-vous connaître avant de répondre ?<textarea id="besoin" rows="2" maxlength="800" required></textarea></label>
-<label>Que vérifiez-vous avant de calculer le prix ? Que dites-vous si la demande est impossible ?<textarea id="regle" rows="3" maxlength="800" required></textarea></label>
-<label>Pour ces trois places, quel calcul faites-vous et qu’annoncez-vous au groupe ?<textarea id="calcul" rows="2" maxlength="800" required></textarea></label>
-<details><summary>Besoin d’un point de départ ?</summary><p>Imaginez maintenant que le groupe demande 12 places. Quelle information change votre réponse ?</p></details>
-<p class="hint">En cas de blocage, indiquez ce qui vous manque. Votre première idée sera conservée dans le bilan. Les réponses ne sont pas envoyées. Elles restent sur cette page jusqu’à son actualisation ou sa fermeture.</p>
+<section class="panel"><h2>Avant de commencer</h2>
+<p>Ouvrez un document vierge dans <strong>LibreOffice Writer</strong>. Indiquez votre nom, votre prénom et le titre « Conception d’une billetterie ». Enregistrez-le au format ODT pour pouvoir le modifier.</p>
+<p>Reprenez les six titres numérotés ci-dessous avec le style <strong>Titre 1</strong>. Rédigez vos réponses dans Writer, avec vos propres mots. Vous pouvez garder cette page ouverte à côté de votre document.</p>
+<div class="note"><strong>À remettre à votre enseignant</strong><br>Un PDF nommé <code>NOM_Prenom_Conception_Billetterie.pdf</code>. Le site sert à vous guider et à tester vos idées. Il ne recueille pas votre document.</div>
 </section>
-<section hidden>
-<h2 tabindex="-1">2. De quelles données a-t-on besoin ?</h2>
-<p>Pour chaque donnée, précisez son origine et son type. Le client indique le nombre de places et coche ou non la case « Tarif étudiant ». Les prix sont exprimés en euros entiers.</p>
-<div id="data"></div>
-<details><summary>Que signifie « origine » ?</summary><p>Une saisie vient du client. Une donnée connue est déjà fournie par le cinéma. Un résultat est produit par l’application.</p></details>
-</section>
-<section hidden>
-<h2 tabindex="-1">3. Préparer les instructions</h2>
-<p>Le client a saisi sa demande. Utilisez les boutons ↑ et ↓ pour remettre les quatre actions dans l’ordre. Le cinéma demande de contrôler les places avant de déterminer le prix.</p>
-<ol id="order"></ol>
-<p class="hint">Vérifiez votre ordre en imaginant une demande de 11 places. À quelle action devez-vous vous arrêter ?</p>
-<label>Donnez à un camarade la règle pour choisir le prix d’une place. Utilisez les mots « si » et « sinon ».<textarea id="choix" rows="3" required maxlength="800"></textarea></label>
-</section>
-<section hidden>
-<h2 tabindex="-1">4. Prévoir le résultat, puis le vérifier</h2>
-<p>Pour chaque demande, prévoyez la réponse du guichet. Sélectionnez un montant ou un refus. Le simulateur sera disponible après la validation de vos quatre prévisions.</p>
-<div id="cases"></div>
-<label>Pourquoi tester à la fois 10 et 11 places ?<textarea id="limite" rows="2" maxlength="800" required></textarea></label>
-<button type="button" id="check">Valider mes prévisions et tester</button>
+<aside class="ticket"><h2>La demande du cinéma des Alpes</h2>
+<p>« Pour la séance de 20 h, le client saisit un nombre entier de places et coche la case “Tarif étudiant” s’il souhaite ce tarif. Un seul tarif s’applique à tout le groupe. Il faut demander au moins une place et ne pas dépasser le nombre de places disponibles. Le guichet affiche le montant total ou explique le refus. »</p>
+<div class="row"><span>Plein tarif <b>9 €</b></span><span>Tarif étudiant <b>6 €</b></span><span>Places disponibles <b>10</b></span></div></aside>
+<section class="panel"><h2>1. Analyse du besoin</h2>
+<p>Imaginez que vous tenez la caisse. Un groupe demande trois places au tarif étudiant. En trois ou quatre phrases, expliquez qui utilise le guichet, ce que cette personne lui demande et la réponse qu’elle attend. Montrez le calcul pour ce groupe.</p>
+<p>Que doit faire le guichet si le groupe demande finalement douze places ?</p></section>
+<section class="panel"><h2>2. Identification des données</h2>
+<p>Créez un tableau de quatre colonnes dans Writer. Prévoyez une ligne par donnée utile à la réservation. Distinguez ce que le client saisit, ce que le cinéma connaît déjà et ce que le programme doit calculer.</p>
+<div class="columns"><span>Nom de la variable</span><span>Type</span><span>Rôle</span><span>Exemple de valeur</span></div>
+<p>Choisissez des noms explicites. Dans la colonne « Rôle », expliquez d’où vient la donnée et à quoi elle sert.</p>
+<details><summary>Un exemple pour comprendre les colonnes</summary><p>Dans une bibliothèque, <code>nombreLivres</code> pourrait être un entier (integer). Il indique combien de livres un lecteur veut emprunter. Une valeur possible est 3.</p><p>Pour la billetterie, pensez aussi au booléen (boolean), qui peut représenter un choix oui ou non.</p></details></section>
+<section class="panel"><h2>3. Règles de gestion</h2>
+<p>Écrivez les règles que le cinéma impose au guichet. Utilisez des phrases courtes, par exemple « Si …, alors … ». Précisez quand refuser, quel tarif appliquer et comment obtenir le total.</p>
+<p>Vérifiez que vos règles permettent de décider quoi faire si le client demande exactement les dix dernières places.</p></section>
+<section class="panel"><h2>4. Conception de l’algorithme</h2>
+<p>Rédigez une liste numérotée d’instructions en français. Partez de la saisie du client et allez jusqu’au message affiché. Indiquez clairement quand le traitement s’arrête en cas de refus. Vous n’avez pas à écrire de JavaScript.</p>
+<p>Relisez vos instructions comme si vous deviez les exécuter à la main. Utilisez les noms choisis dans votre tableau.</p>
+<details class="interactive"><summary>Après rédaction · Vérifier l’ordre des actions</summary>
+<p>La saisie est terminée. Le cinéma souhaite contrôler la demande avant de choisir le prix. Utilisez les flèches pour ordonner ces quatre actions, puis comparez avec votre liste.</p>
+<ol id="actions"></ol><button id="verify" type="button">Vérifier l’ordre</button><p id="feedback" aria-live="polite"></p></details></section>
+<section class="panel"><h2>5. Préparation et réalisation des tests</h2>
+<h3>A. Prévoir les résultats dans Writer</h3>
+<p>Créez un second tableau avec les quatre colonnes suivantes. Chaque essai commence avec dix places disponibles. Les réservations simulées ne se cumulent pas.</p>
+<div class="columns"><span>Situation testée</span><span>Résultat attendu</span><span>Résultat obtenu</span><span>Conforme ?</span></div>
+<p>Remplissez les deux premières colonnes pour les cinq situations ci-dessous. Prévoyez le montant à payer ou le motif du refus en suivant votre algorithme.</p>
+<ul><li>0 place au plein tarif</li><li>3 places au plein tarif</li><li>3 places au tarif étudiant</li><li>10 places au plein tarif</li><li>11 places au tarif étudiant</li></ul>
+<h3>B. Comparer avec le simulateur</h3>
+<div class="interactive box">
+<label><input type="checkbox" id="ready">J’ai écrit les cinq résultats attendus dans mon document.</label>
+<p><button type="button" disabled id="open">Ouvrir le simulateur</button></p>
 <div id="lab" hidden>
-<h3>Simulateur du guichet</h3>
-<p>Testez une autre demande en modifiant la quantité ou le tarif. Le nombre de places disponibles revient à 10 pour chaque essai.</p>
-<div class="line"><label>Nombre de places <input class="num" id="qty" type="number" step="1" value="3"></label>
-<label><input type="checkbox" id="student" checked> Tarif étudiant</label></div>
-<output id="sim" aria-live="polite"></output>
-<label>Décrivez un essai et expliquez pourquoi le résultat confirme ou modifie votre raisonnement.<textarea id="essai" rows="3" maxlength="800" required disabled></textarea></label>
-<details><summary>Si vous avez terminé en avance</summary><p>Imaginez une réservation mêlant deux tarifs. Quelles informations faudrait-il demander et quelle quantité comparer aux places disponibles ?</p><label>Votre proposition (facultatif)<textarea id="bonus" rows="2" maxlength="800"></textarea></label></details>
-</div>
-</section>
-<section hidden>
-<h2 tabindex="-1">5. Identifier deux erreurs</h2>
-<p>Un collègue a réalisé une première version du guichet. Deux clients signalent une erreur. Pour chaque cas, choisissez la correction puis le test qui permet de la vérifier.</p>
-<div id="bugs"></div>
-<label>Relisez votre première idée. Que préciseriez-vous pour qu’un autre développeur puisse réaliser la billetterie ?<textarea id="fin" required rows="3" maxlength="800"></textarea></label>
-</section>
-<div id="initial" hidden class="note"></div>
-<p id="err" role="alert"></p>
-<div class="actions"><button type="button" id="prev" class="secondary">Précédent</button><button type="button" id="next">Continuer</button></div>
-</form>
-<section id="report" hidden class="panel"><h2 id="score" tabindex="-1"></h2>
-<p>Ce repère sur 20 concerne uniquement les réponses à choix et l’ordre des actions. Vos explications sont à discuter avec l’enseignant. Ouvrez chaque rubrique pour lire la correction.</p>
-<div id="correction"></div><h3>Votre raisonnement</h3><div id="writing"></div>
-<p>Téléchargez votre bilan avant de quitter la page. Il contient vos réponses et vos explications. Aucun envoi automatique. Ajoutez votre nom au fichier si votre enseignant vous le demande.</p>
-<div class="actions"><button id="save">Télécharger le bilan JSON</button><button class="secondary" id="print">Imprimer</button><a class="button secondary" href="nuxy.html">Préparer mon compte Nuxy</a></div>
-</section></main><footer class="wrap"><a href="index.html">Accueil</a> · Activité individuelle non notée</footer>
+<div class="row"><label>Nombre de places <input type="number" step="1" id="qty" value="0"></label>
+<label><input type="checkbox" id="student">Tarif étudiant</label></div>
+<output for="qty student" id="sim" aria-live="polite"></output>
+<button type="button" class="secondary" id="record">Ajouter cet essai à l’historique</button>
+<table id="history" class="report" hidden><caption>Vos essais sur cette page</caption><thead><tr><th>Places</th><th>Tarif</th><th>Résultat</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="message" class="muted" aria-live="polite"></p></div></div>
+<p>Reproduisez les cinq demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorithme si nécessaire.</p>
+<details><summary>Deux anomalies à repérer pendant la relecture</summary><p>Une première version refuse une commande de dix places. Une autre facture 6 € pour trois places étudiantes. Pour chaque anomalie, retrouvez le test qui la révèle et vérifiez que vos instructions évitent cette erreur.</p></details>
+<details><summary>Si vous avez terminé en avance · Deux tarifs dans une commande</summary><p>Le cinéma souhaite accepter deux places au plein tarif et trois au tarif étudiant dans une même commande. Décrivez les changements à apporter aux données, au contrôle de capacité et au calcul du prix. Prévoyez le résultat à la main.</p></details></section>
+<section class="panel"><h2>6. Bilan personnel</h2>
+<p>En quelques phrases, décrivez une difficulté ou un choix qui vous a fait hésiter. Quel test a confirmé ou changé votre raisonnement ? Quelle notion aimeriez-vous retravailler avant de programmer ?</p></section>
+<section class="panel"><h2>Remettre votre travail</h2>
+<ol><li>Vérifiez la présence de votre nom, des six parties et des deux tableaux complétés.</li>
+<li>Enregistrez votre document Writer, puis exportez-le au format PDF.</li>
+<li>Nommez le fichier <code>NOM_Prenom_Conception_Billetterie.pdf</code> et ouvrez-le pour vérifier que les tableaux sont lisibles.</li>
+<li>Transmettez ce PDF à votre enseignant selon les consignes données en classe. Conservez le fichier ODT pour la prochaine séance.</li></ol>
+<a class="button" href="nuxy.html">Préparer mon compte Nuxy</a></section>
+</main><footer class="wrap"><a href="index.html">Accueil</a> · Activité non notée</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const sections=Array.from(document.querySelectorAll('#tp section'));
-const node=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
-const names={besoin:'Informations nécessaires',regle:'Contrôles prévus',calcul:'Calcul initial',choix:'Choix du tarif',limite:'Cas limites',essai:'Essai libre',bonus:'Tarifs mixtes',fin:'Précisions après les tests'};
-const fields=Object.keys(names);
-const groups=['Données','Ordre des actions','Prévisions','Correction des erreurs'];
-const prompts=[];
-function select(box,label,options,answer,group){
-  const line=node('label',label),s=node('select');
-  s.required=true;
-  s.add(new Option('Choisir…',''));
-  for(const option of [...options,'Je ne sais pas'])s.add(new Option(option,option));
-  line.append(s);box.append(line);prompts.push({label,answer,group,s});
-  return s;
-}
-const roles=['Saisie du client','Donnée connue du cinéma','Résultat calculé'];
-const types=['Entier (integer)','Booléen (boolean)','Chaîne de caractères (string)','Réel (real)'];
-for(const [title,role,type] of [['Nombre de places demandé',0,0],['Case « Tarif étudiant » cochée ou non',0,1],['Nombre de places disponibles',1,0],['Montant total en euros entiers',2,0]]){
-  const box=node('div','','box'),pair=node('div','','pair');
-  box.append(node('b',title),pair);$('data').append(box);
-  select(pair,'Origine',roles,roles[role],0);prompts.at(-1).label=title+' · origine';
-  select(pair,'Type',types,types[type],0);prompts.at(-1).label=title+' · type';
-}
-const actions=['Si la quantité est inférieure à 1 ou dépasse les places disponibles, expliquer le refus et arrêter le traitement.','Choisir le prix unitaire selon le tarif demandé.','Multiplier la quantité par le prix unitaire.','Afficher le montant obtenu.'];
+const actions=['Contrôler la quantité. En cas de refus, expliquer pourquoi et arrêter le traitement.','Choisir le prix unitaire selon le tarif.','Multiplier le nombre de places par le prix unitaire.','Afficher le total obtenu.'];
 const order=[2,3,1,0];
-function reorder(){
-  $('order').replaceChildren();
+function draw(){
+  $('actions').replaceChildren();
   order.forEach((v,i)=>{
-    const row=node('li','','line box');row.append(node('b',(i+1)+'. '+actions[v]));
+    const row=document.createElement('li'),text=document.createElement('span');
+    row.className='row box';text.textContent=(i+1)+'. '+actions[v];row.append(text);
     for(const delta of [-1,1]){
-      const btn=node('button',delta<0?'↑':'↓','secondary');
-      btn.type='button';btn.disabled=order[i+delta]===undefined;
+      const btn=document.createElement('button'),j=i+delta;
+      btn.type='button';btn.className='secondary';btn.textContent=delta<0?'↑':'↓';
+      btn.disabled=j<0||j>=order.length;
       btn.setAttribute('aria-label',(delta<0?'Monter':'Descendre')+' · '+actions[v]);
       btn.onclick=()=>{
-        const j=i+delta;[order[i],order[j]]=[order[j],order[i]];reorder();
-        const buttons=$('order').children[j].querySelectorAll('button');
-        const target=buttons[delta<0?0:1];(target.disabled?buttons[delta<0?1:0]:target).focus();
+        [order[i],order[j]]=[order[j],order[i]];
+        $('feedback').textContent='';draw();
+        const buttons=$('actions').children[j].querySelectorAll('button');
+        const target=buttons[delta<0?0:1];
+        (target.disabled?buttons[delta<0?1:0]:target).focus();
       };
       row.append(btn);
     }
-    $('order').append(row);
+    $('actions').append(row);
   });
 }
-reorder();
+$('verify').onclick=()=>{
+  const i=order.findIndex((v,k)=>v!==k);
+  $('feedback').textContent=i<0?'Ordre correct. Vérifiez maintenant le cas du refus dans votre document.':[
+    'Quelle action évite de calculer le prix d’une demande impossible ?',
+    'Quelle information manque encore pour faire la multiplication ?',
+    'Avez-vous calculé le montant avant de l’afficher ?'
+  ][i];
+};
 function result(n,student){
-  if(!Number.isSafeInteger(n))return 'Saisissez un nombre entier.';
-  if(n<1)return 'Refus · au moins une place est nécessaire';
-  if(n>10)return 'Refus · places insuffisantes';
-  return n*(student?6:9)+' €';
+  if(!Number.isSafeInteger(n))return 'Saisissez un nombre entier de places.';
+  if(n<1)return 'Refus · il faut au moins une place.';
+  if(n>10)return 'Refus · il reste seulement 10 places.';
+  const price=student?6:9;
+  return n+' × '+price+' € = '+n*price+' €';
 }
-const tests=[[0,false],[3,true],[10,false],[11,true]];
-const predictions=tests.map(([n,student])=>{
-  const box=node('div','','box');$('cases').append(box);
-  const title=n+' place'+(n>1?'s':'')+' · '+(student?'tarif étudiant':'plein tarif');
-  const input=select(box,title,['0 €','18 €','27 €','60 €','66 €','90 €',result(0,false),result(11,false)],result(n,student),2);
-  const feedback=node('p');feedback.hidden=true;box.append(feedback);
-  return {input,feedback,n,student};
-});
-const faults=[
-  ['A. Il reste 10 places. Une demande de 10 places au plein tarif est refusée.','SI quantite >= disponibles ALORS refuser',
-   ['Refuser si quantite > disponibles','Refuser uniquement si la quantité égale les disponibilités','Refuser si quantite < disponibles'],0,
-   ['9 places acceptées','10 places acceptées et 11 refusées','12 places refusées'],1],
-  ['B. Pour 3 places au tarif étudiant, la caisse affiche 6 €. Le prix unitaire est correct.','total = prixUnitaire',
-   ['total = quantite + prixUnitaire','total = prixUnitaire','total = quantite * prixUnitaire'],2,
-   ['1 place étudiante coûte 6 €','3 places étudiantes coûtent 18 €','1 place au plein tarif coûte 9 €'],1]
-];
-for(const [title,code,fixes,f,checks,c] of faults){
-  const box=node('div','','box');box.append(node('b',title),node('pre',code));$('bugs').append(box);
-  select(box,'Correction',fixes,fixes[f],3);prompts.at(-1).label=title+' · correction';
-  select(box,'Test qui révèle la différence entre les deux versions',checks,checks[c],3);prompts.at(-1).label=title+' · test';
+function simulate(){
+  const n=$('qty').valueAsNumber;
+  $('sim').textContent=result(n,$('student').checked);
+  $('sim').dataset.error=String(!Number.isSafeInteger(n)||n<1||n>10);
+  $('record').disabled=!Number.isSafeInteger(n);
+  $('message').textContent='';
 }
-function simulate(event){
-  const n=$('qty').valueAsNumber,student=$('student').checked,answer=result(n,student);
-  if(event && Number.isSafeInteger(n) && (n!==3||!student))tried=true;
-  $('sim').textContent=answer.endsWith('€')?n+' × '+(student?6:9)+' € = '+answer:answer;
-}
+$('ready').checked=false;
+$('ready').onchange=()=>{$('open').disabled=!$('ready').checked};
+$('open').onclick=()=>{
+  if(!$('ready').checked)return;
+  $('lab').hidden=false;$('ready').disabled=true;$('open').hidden=true;
+  simulate();$('qty').focus();
+};
 $('qty').oninput=$('student').onchange=simulate;
-let tried=false;
-let step=0,checked=false,first=null;
-function requireField(el){
-  if(!el.value.trim()){
-    $('err').textContent='Complétez le champ indiqué ou précisez votre difficulté.';
-    el.focus();return false;
-  }
-  return true;
-}
-$('check').onclick=()=>{
-  if(checked||!predictions.every(p=>requireField(p.input))||!requireField($('limite')))return;
-  checked=true;$('err').textContent='';
-  for(const p of predictions){
-    p.input.disabled=true;
-    const expected=result(p.n,p.student);
-    p.feedback.textContent=(p.input.value===expected?'Prévision confirmée · ':'Résultat du guichet · ')+expected;
-    p.feedback.hidden=false;
-  }
-  $('limite').readOnly=true;$('check').hidden=true;$('lab').hidden=false;
-  $('essai').disabled=false;simulate();$('qty').focus();
+const saved=new Set();
+$('record').onclick=()=>{
+  const n=$('qty').valueAsNumber,student=$('student').checked;
+  if(!Number.isSafeInteger(n))return;
+  const key=n+'-'+student;
+  if(saved.has(key)){$('message').textContent='Cet essai figure déjà dans le tableau.';return}
+  saved.add(key);
+  const row=$('rows').insertRow();
+  for(const item of [n,student?'Étudiant':'Plein tarif',result(n,student)])row.insertCell().textContent=item;
+  $('history').hidden=false;
+  $('message').textContent='Essai ajouté. L’historique disparaît à la fermeture ou à l’actualisation de la page.';
 };
-const labels=['Analyser','Décrire les données','Organiser','Tester','Corriger'];
-function draw(){
-  $('err').textContent='';
-  $('progress').textContent='Étape '+(step+1)+' sur 5 · '+labels[step];
-  $('steps').replaceChildren(...labels.map((_,i)=>node('span','',i<step?'done':i===step?'active':'')));
-  sections.forEach((s,i)=>s.hidden=i!==step);
-  $('prev').hidden=step===0;
-  $('next').textContent=step===4?'Terminer et voir mon bilan':'Continuer';
-  $('initial').hidden=step!==4;
-  if(step===4){
-    $('initial').replaceChildren(node('strong','Votre première idée'),...Object.values(first).map(t=>node('p',t)));
-    $('fin').parentElement.before($('initial'));
-  }
-  sections[step].querySelector('h2').focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'instant'});
-}
-$('tp').onsubmit=e=>e.preventDefault();
-$('prev').onclick=()=>{if(step>0){step--;draw()}};
-$('next').onclick=()=>{
-  if(step===3&&!checked){$('err').textContent='Validez d’abord vos prévisions avec le bouton de test.';$('check').focus();return}
-  if(step===3&&!tried){$('err').textContent='Modifiez la quantité ou le tarif pour faire un essai dans le simulateur.';$('qty').focus();return}
-  for(const el of sections[step].querySelectorAll('[required]'))if(!requireField(el))return;
-  if(step===0&&!first)first=Object.fromEntries(fields.slice(0,3).map(id=>[id,$(id).value]));
-  if(step===4)finish();else{step++;draw()}
-};
-function grade(){
-  const rows=prompts.map(p=>({groupe:groups[p.group],question:p.label,reponse:p.s.value,attendu:p.answer,juste:p.s.value===p.answer}));
-  order.forEach((v,i)=>rows.push({groupe:groups[1],question:'Action '+(i+1),reponse:actions[v],attendu:actions[i],juste:v===i}));
-  return {diagnostic:'mini-tp-billetterie',total:rows.filter(r=>r.juste).length,max:20,details:rows,premiereIdee:first,explications:Object.fromEntries(fields.map(id=>[names[id],$(id).value.trim()]))};
-}
-function finish(){
-  const report=grade();
-  $('tp').hidden=true;$('steps').hidden=true;$('progress').hidden=true;$('report').hidden=false;
-  $('score').textContent='Votre bilan de conception · '+report.total+' / 20';
-  const tips=[
-    'Le client choisit la quantité et le tarif. Le cinéma fournit les disponibilités. Le montant vient du calcul. Ici les prix sont en euros entiers.',
-    'On évite de calculer un prix pour une demande impossible. Puis on choisit le tarif, on calcule le montant et on l’affiche.',
-    'Zéro place est interdit. On peut vendre les dix dernières places. La onzième dépasse la capacité.',
-    'Un bon test distingue la version erronée de la version corrigée. Un billet seul ne révèle pas l’oubli de la multiplication.'
-  ];
-  groups.forEach((g,i)=>{
-    const rows=report.details.filter(r=>r.groupe===g);
-    const card=node('details');
-    card.append(node('summary',g+' · '+rows.filter(r=>r.juste).length+' / '+rows.length));
-    for(const r of rows)card.append(node('p',r.question+' — '+r.reponse+(r.juste?' ✓':' · Réponse attendue : '+r.attendu)));
-    card.append(node('p',tips[i],'note'));$('correction').append(card);
-  });
-  const start=node('details');start.append(node('summary','Première formulation'),...Object.values(first).map(t=>node('p',t)));$('writing').append(start);
-  for(const [label,text] of Object.entries(report.explications))if(text)$('writing').append(node('b',label),node('p',text));
-  $('save').onclick=()=>downloadReport(report);
-  $('print').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print()};
-  $('score').focus({preventScroll:true});window.scrollTo(0,0);
-}
-function downloadReport(report){
-  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
-  const link=document.createElement('a');
-  link.href=url;
-  link.download=report.diagnostic+'.json';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
 draw();
 </script></body></html>
