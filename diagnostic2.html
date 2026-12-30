@@ -34,7 +34,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 </section>
 <aside class="ticket">
 <h2>La demande du cinéma des Alpes</h2>
-<p>Le cinéma des Alpes souhaite proposer un guichet de réservation en ligne. Pour la séance de 20 h, il reste <strong>10 places</strong>.</p>
+<p>Le cinéma des Alpes souhaite proposer un guichet de réservation en ligne. La salle peut accueillir <strong>120 spectateurs</strong>. Les réservations pour la séance de 20 h viennent d’ouvrir. Les <strong>120 places</strong> sont donc disponibles.</p>
 <p><strong>Comment le client réserve-t-il ses places ?</strong></p>
 <ol>
 <li>Il saisit le nombre de places qu’il souhaite réserver. Ce nombre doit être entier.</li>
@@ -42,14 +42,14 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 </ol>
 <p><strong>Que doit afficher le guichet ?</strong></p>
 <ul>
-<li>Si le client demande <strong>entre 1 et 10 places</strong> (il peut réserver les 10), le guichet affiche le montant total à payer pour le groupe.</li>
+<li>Pour toute demande de <strong>1 à 120 places</strong>, le guichet affiche le montant total à payer pour le groupe.</li>
 <li>Si le client demande <strong>moins d’une place</strong>, le guichet refuse la réservation et lui indique qu’il doit réserver au moins une place.</li>
-<li>Si le client demande <strong>plus de 10 places</strong>, le guichet refuse la réservation et lui indique qu’il ne reste que 10 places.</li>
+<li>Si le client demande <strong>plus de 120 places</strong>, le guichet refuse la réservation et précise que la salle compte 120 places.</li>
 </ul>
 </aside>
 <section class="panel"><h2>1. Analyse du besoin</h2>
 <p>Imaginez que vous tenez la caisse. Un groupe demande trois places au tarif étudiant. En trois ou quatre phrases, expliquez qui utilise le guichet, ce que cette personne lui demande et la réponse qu’elle attend. Montrez le calcul pour ce groupe.</p>
-<p>Que doit faire le guichet si le groupe demande finalement douze places ?</p></section>
+<p>Que doit faire le guichet si une association souhaite réserver 130 places pour la même séance ?</p></section>
 <section class="panel"><h2>2. Identification des données</h2>
 <p>Créez un tableau de quatre colonnes dans Writer. Prévoyez une ligne par donnée utile à la réservation. Distinguez ce que le client saisit, ce que le cinéma connaît déjà et ce que le programme doit calculer.</p>
 <div class="columns"><span>Nom de la variable</span><span>Type</span><span>Rôle</span><span>Exemple de valeur</span></div>
@@ -57,7 +57,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <details><summary>Un exemple pour comprendre les colonnes</summary><p>Dans une bibliothèque, <code>nombreLivres</code> pourrait être un entier (integer). Il indique combien de livres un lecteur veut emprunter. Une valeur possible est 3.</p><p>Pour la billetterie, pensez aussi au booléen (boolean), qui peut représenter un choix oui ou non.</p></details></section>
 <section class="panel"><h2>3. Règles de gestion</h2>
 <p>Écrivez les règles que le cinéma impose au guichet. Utilisez des phrases courtes, par exemple « Si …, alors … ». Précisez quand refuser, quel tarif appliquer et comment obtenir le total.</p>
-<p>Vérifiez que vos règles permettent de décider quoi faire si le client demande exactement les dix dernières places.</p></section>
+<p>Vérifiez que vos règles permettent de décider quoi faire si une association souhaite réserver toute la salle, soit 120 places.</p></section>
 <section class="panel"><h2>4. Conception de l’algorithme</h2>
 <p>Rédigez une liste numérotée d’instructions en français. Partez de la saisie du client et allez jusqu’au message affiché. Indiquez clairement quand le traitement s’arrête en cas de refus. Vous n’avez pas à écrire de JavaScript.</p>
 <p>Relisez vos instructions comme si vous deviez les exécuter à la main. Utilisez les noms choisis dans votre tableau.</p>
@@ -66,10 +66,10 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <ol id="actions"></ol><button id="verify" type="button">Vérifier l’ordre</button><p id="feedback" aria-live="polite"></p></details></section>
 <section class="panel"><h2>5. Préparation et réalisation des tests</h2>
 <h3>A. Prévoir les résultats dans Writer</h3>
-<p>Créez un second tableau avec les quatre colonnes suivantes. Chaque essai commence avec dix places disponibles. Les réservations simulées ne se cumulent pas.</p>
+<p>Créez un second tableau avec les quatre colonnes suivantes. Chaque essai est indépendant. Au début de chaque test, les 120 places de la salle sont disponibles.</p>
 <div class="columns"><span>Situation testée</span><span>Résultat attendu</span><span>Résultat obtenu</span><span>Conforme ?</span></div>
 <p>Remplissez les deux premières colonnes pour les cinq situations ci-dessous. Prévoyez le montant à payer ou le motif du refus en suivant votre algorithme.</p>
-<ul><li>0 place au plein tarif</li><li>3 places au plein tarif</li><li>3 places au tarif étudiant</li><li>10 places au plein tarif</li><li>11 places au tarif étudiant</li></ul>
+<ul><li>0 place au plein tarif</li><li>3 places au plein tarif</li><li>3 places au tarif étudiant</li><li>120 places au plein tarif</li><li>121 places au tarif étudiant</li></ul>
 <h3>B. Comparer avec le simulateur</h3>
 <div class="interactive box">
 <label><input type="checkbox" id="ready">J’ai écrit les cinq résultats attendus dans mon document.</label>
@@ -82,7 +82,7 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <table id="history" class="report" hidden><caption>Vos essais sur cette page</caption><thead><tr><th>Places</th><th>Tarif</th><th>Résultat</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="message" class="muted" aria-live="polite"></p></div></div>
 <p>Reproduisez les cinq demandes. Complétez les colonnes « Résultat obtenu » et « Conforme ? ». Gardez vos prévisions initiales, même en cas d’erreur. Expliquez tout écart et corrigez votre algorithme si nécessaire.</p>
-<details><summary>Deux anomalies à repérer pendant la relecture</summary><p>Une première version refuse une commande de dix places. Une autre facture 6 € pour trois places étudiantes. Pour chaque anomalie, retrouvez le test qui la révèle et vérifiez que vos instructions évitent cette erreur.</p></details>
+<details><summary>Deux anomalies à repérer pendant la relecture</summary><p>Une première version refuse une réservation de 120 places. Une autre facture 6 € pour trois places étudiantes. Pour chaque anomalie, retrouvez le test qui la révèle et vérifiez que vos instructions évitent cette erreur.</p></details>
 <details><summary>Si vous avez terminé en avance · Deux tarifs dans une commande</summary><p>Le cinéma souhaite accepter deux places au plein tarif et trois au tarif étudiant dans une même commande. Décrivez les changements à apporter aux données, au contrôle de capacité et au calcul du prix. Prévoyez le résultat à la main.</p></details></section>
 <section class="panel"><h2>6. Bilan personnel</h2>
 <p>En quelques phrases, décrivez une difficulté ou un choix qui vous a fait hésiter. Quel test a confirmé ou changé votre raisonnement ? Quelle notion aimeriez-vous retravailler avant de programmer ?</p></section>
@@ -128,17 +128,18 @@ $('verify').onclick=()=>{
     'Avez-vous calculé le montant avant de l’afficher ?'
   ][i];
 };
+const capacite=120;
 function result(n,student){
   if(!Number.isSafeInteger(n))return 'Saisissez un nombre entier de places.';
   if(n<1)return 'Refus · il faut au moins une place.';
-  if(n>10)return 'Refus · il reste seulement 10 places.';
+  if(n>capacite)return 'Refus · la salle compte '+capacite+' places.';
   const price=student?6:9;
   return n+' × '+price+' € = '+n*price+' €';
 }
 function simulate(){
   const n=$('qty').valueAsNumber;
   $('sim').textContent=result(n,$('student').checked);
-  $('sim').dataset.error=String(!Number.isSafeInteger(n)||n<1||n>10);
+  $('sim').dataset.error=String(!Number.isSafeInteger(n)||n<1||n>capacite);
   $('record').disabled=!Number.isSafeInteger(n);
   $('message').textContent='';
 }
