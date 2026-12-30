@@ -143,14 +143,11 @@ def dashboard(c,csrf,rid,now):
                 good=a[k]==q[5]
                 top+=f'<li class="{"ok" if good else "bad"}">{ESC(q[1])} · {ESC(choice(q,a[k]))} '+('✓' if good else '→ '+ESC(choice(q,q[5])))+'</li>'
             top+='</ol></details></td><td><b>'+str(sum(s.values()))+'</b></td>'+''.join(f'<td>{x}</td>' for x in s.values())+'<td>'+date(ts)+'</td></tr>'
-        top+='</table></section><section><h2>Questions à reprendre</h2><table><tr><th>Question</th><th>Réussite</th><th>Erreurs</th><th>Je ne sais pas</th></tr>'
-        stats=[]
+        top+='</table></section><section><h2>Résultats par question</h2><table><tr><th>Question</th><th>Réussite</th><th>Erreurs</th><th>Je ne sais pas</th></tr>'
         for k,q in zip(KEYS,QUESTIONS):
             ok=sum(row[3][k]==q[5] for row in rows)
             nsp=sum(row[3][k]=='NSP' for row in rows)
-            stats.append((ok,k,q,nsp))
-        for ok,k,q,nsp in sorted(stats):
-            top+=f'<tr><td><details><summary>{ESC(q[0])} · {k} · {ESC(q[1])}</summary><pre>{ESC(q[7])}</pre>Réponse attendue · {ESC(choice(q,q[5]))}</details></td><td><progress max="{total}" value="{ok}"></progress> {ok/total:.0%} ({ok}/{total})</td><td>{total-ok-nsp}</td><td>{nsp}</td></tr>'
+            top+=f'<tr><td><details><summary>{k.upper()} · {ESC(q[0])} · {ESC(q[1])}</summary><pre>{ESC(q[7])}</pre>Réponse attendue · {ESC(choice(q,q[5]))}</details></td><td><progress max="{total}" value="{ok}"></progress> {ok/total:.0%} ({ok}/{total})</td><td>{total-ok-nsp}</td><td>{nsp}</td></tr>'
         top+='</table></section>'
     top+='<section><details><summary>Supprimer cette séance et ses résultats</summary>'+form('delete','<label>Saisir SUPPRIMER <input name="confirm" required pattern="SUPPRIMER"></label>','Supprimer définitivement')+'</details></section>'
     return page(top)
