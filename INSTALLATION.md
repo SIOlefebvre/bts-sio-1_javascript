@@ -17,8 +17,8 @@ Dans la session SSH, choisir un dossier neuf en dehors de www. Les commandes sui
 ```sh
 umask 077
 mkdir "$HOME/suivi-sio" && cd "$HOME/suivi-sio" && \
-curl -fsSLo qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/e879809fdd2774277717c520d245d1e1b4896b41/suivi/qcm.py' && \
-curl -fsSLo test_qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/e879809fdd2774277717c520d245d1e1b4896b41/suivi/test_qcm.py' && \
+curl -fsSLo qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/15676a0723e0fbb43c5311efa638a9cbb6ca1abb/suivi/qcm.py' && \
+curl -fsSLo test_qcm.py 'https://raw.githubusercontent.com/SIOlefebvre/bts-sio-1_javascript/15676a0723e0fbb43c5311efa638a9cbb6ca1abb/suivi/test_qcm.py' && \
 python3 --version && python3 test_qcm.py && python3 qcm.py
 ```
 
@@ -33,7 +33,7 @@ Dans [l’administration Alwaysdata](https://admin.alwaysdata.com/), ouvrir **We
 - Type **Python WSGI**, version Python 3.11 ou supérieure.
 - Chemin de l’application `/home/COMPTE/suivi-sio/qcm.py`. Utiliser le chemin réel affiché par la commande `pwd`.
 - Point d’entrée `application`. Répertoire de travail identique à celui du fichier.
-- Utiliser la racine du nom d’hôte dédié avec HTTPS et forcer la redirection vers HTTPS. Ne pas ajouter de correspondance de fichiers statiques vers le répertoire du serveur.
+- Utiliser la racine du nom d’hôte dédié ou le chemin `/api-suivi/` avec HTTPS et forcer la redirection vers HTTPS. Ne pas ajouter de correspondance de fichiers statiques vers le répertoire du serveur.
 
 Ouvrir l’adresse HTTPS du site. La page doit demander le mot de passe enseignant. Si le navigateur affiche du code source, désactiver le site et corriger le type de site avant de continuer.
 
@@ -44,7 +44,7 @@ Ouvrir l’adresse HTTPS du site. La page doit demander le mot de passe enseigna
 Une fois le tableau de bord opérationnel, renseigner dans [config.js](config.js) l’adresse réelle du site suivie de /api. Exemple à remplacer entièrement.
 
 ```js
-window.QCM_API_URL = 'https://suivi.example.org/api';
+window.QCM_API_URL = 'https://suivi.example.org/api-suivi/api';
 ```
 
 Pour suspendre la collecte, fermer la séance. Pour revenir au mode découverte, rétablir une chaîne vide dans config.js. Le serveur accepte les requêtes du site étudiant sur l’origine `https://siolefebvre.github.io`. Aucun résultat n’est stocké sur GitHub.
