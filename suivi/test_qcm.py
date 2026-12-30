@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 def simulate(path='/',p=None,token='',origin=None,method=None):
     query=path.partition('?')[2]
     path=path.partition('?')[0]
-    api=path=='/api'
+    api=path in ('/api','/api-suivi/api')
     raw=b'' if p is None else (json.dumps(p) if api else urllib.parse.urlencode(p)).encode()
     e={'REQUEST_METHOD':method or ('POST' if p is not None else 'GET'),'PATH_INFO':path,
        'HTTP_ORIGIN':origin or (qcm.ORIGIN if api else 'https://suivi.example.org'),
@@ -24,7 +24,11 @@ def run():
     assert 'Connexion enseignant' in simulate('/?csv=1&room=1')[2]
     assert simulate('/',dict(op='login',pwd='incorrect'))[0]==403
     st,headers,_=simulate('/',dict(op='login',pwd=pwd))
-    assert st==303
+    assert st==303 and headers['Location']=='?room=0'
+    for path in ('','/api-suivi','/api-suivi/'):
+        assert 'Connexion enseignant' in simulate(path)[2]
+    assert simulate('/api-suivi/inconnu')[0]==404
+    assert simulate('/api-suivi/api',method='OPTIONS')[0]==204
     cookie=headers['Set-Cookie'].split(';')[0]
     def get(path='/'):
         return simulate(path,token=cookie)[2]
@@ -43,6 +47,7 @@ def run():
     assert send(answers={})[0]==400
     assert send(answers={**ok,'q06':'D'})[0]==400
     r=json.loads(send()[2])
+    assert json.loads(simulate('/api-suivi/api',p)[2])['reference']==r['reference']
     assert r['total']==20 and json.loads(send()[2])['reference']==r['reference']
     assert json.loads(send(answers={**ok,'q01':'D','q02':'NSP'})[2])['total']==18
     assert '18.0 / 20' in get() and 'Effectif · 1' in get()
@@ -62,4 +67,4 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
         qcm.DB=Path(d)/'data'/'test.sqlite'
         run()
-    print('OK · connexion, CORS, 20 réponses, code, doublons, statistiques, 26 envois concurrents, CSV, suppression, déconnexion et nettoyage')
+    print('OK · /api-suivi, connexion, CORS, 20 réponses, code, doublons, statistiques, 26 envois concurrents, CSV, suppression, déconnexion et nettoyage')
