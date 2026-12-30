@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diagnostic 2 · Lire et comprendre un programme — BTS SIO</title>
+<title>Mini-TP · Concevoir une billetterie — BTS SIO</title>
 <link rel="stylesheet" href="style.css">
 <style>
 [hidden]{display:none!important}.hero{padding:18px 0}.hero h1{font-size:clamp(1.45rem,4vw,2rem)}
@@ -12,43 +12,240 @@ details{padding:10px 0;border-bottom:1px solid #dee5ec;overflow-wrap:anywhere}
 h2:focus{outline:none}.meter{margin:8px 0 16px}.actions{display:flex;flex-wrap:wrap;gap:10px}
 #progress{font-size:.92rem;color:#255872}.panel{padding:clamp(14px,3vw,26px)}
 @media(max-width:600px){.sitebar{position:static}.wrap{padding-inline:12px}.nav a{font-size:.82rem;padding:5px}.report td,.report th{padding:6px}}
+textarea{font:inherit;padding:12px;display:block;width:100%;border:1px solid #879bab;border-radius:8px;margin:6px 0 18px;resize:vertical}
+.ticket{background:#18344c;color:white;border-radius:12px;padding:18px 22px;margin-bottom:16px}
+.ticket .line{border-top:1px dashed #92abba;margin-top:12px;padding-top:12px}
+.ticket b{color:#b4efda}.ticket p{margin:4px 0}
+#steps{display:flex;gap:4px;margin-bottom:12px}#steps span{height:6px;border-radius:3px;background:#d6e0e6;flex:1}
+#steps .done{background:#327a68}#steps .active{background:#39839b}
+.box{padding:12px;background:#f3f6f8;border-radius:8px;margin:10px 0}
+.box select{width:100%;margin-top:5px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+#order{padding:0;list-style:none}#order button{padding:5px 12px}
+#order b{flex:1;min-width:120px}#order .line{flex-wrap:nowrap}
+#sim{background:#e5f5ef;color:#124c3a;font-size:1.15rem;font-weight:700;display:block;padding:12px;border-radius:6px;margin-top:12px}
+p{overflow-wrap:anywhere}#err{color:#963326}.hint{color:#405467;font-size:.95rem}
+@media print{header,.hero,footer,#steps,.actions,#progress,.ticket{display:none!important}.panel{box-shadow:none;border:0}}
 </style></head><body>
-<header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Diagnostic 2</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
-<div class="hero"><div class="wrap"><div class="eyebrow">Diagnostic 2 · BTS SIO 1 · Non noté</div>
-<h1>Lire et comprendre un programme</h1></div></div>
+<header class="sitebar"><div class="sitebar-inner"><a class="brand" href="index.html">BTS SIO 1 <span>JavaScript</span></a><nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="diagnostic.html">Diagnostic 1</a><a href="diagnostic2.html" aria-current="page">Mini-TP</a><a href="nuxy.html">Compte Nuxy</a><a href="https://siolefebvre.github.io/bts-sio-1_revisions_HTML-CSS/">HTML / CSS</a></nav></div></header>
+
+<div class="hero"><div class="wrap"><div class="eyebrow">BTS SIO 1 · Mini-TP · 35 à 45 min</div><h1>Concevoir une billetterie de cinéma</h1></div></div>
 <main class="wrap main">
-<section class="panel" id="intro"><h2>9 exercices · 25 à 30 minutes</h2>
-<p>Vous allez suivre les commandes d’une billetterie, vérifier des accès et repérer une erreur de calcul. Lisez les instructions de haut en bas. Vous n’avez aucun logiciel à installer ni de code à écrire.</p>
-<p>Travaillez individuellement. Vous pouvez revenir sur vos réponses ou choisir « Je ne sais pas ». Le corrigé apparaîtra à la fin.</p>
-<p class="note">Votre bilan sur 20 est indépendant du premier diagnostic. Il reste dans cette page jusqu’à sa fermeture ou son actualisation. Vous pourrez le télécharger. Aucun résultat n’est envoyé automatiquement.</p>
-<button id="begin">Commencer les exercices</button><noscript>Activez JavaScript dans votre navigateur pour démarrer.</noscript></section>
-<section class="panel" id="work" hidden>
-<div id="progress"></div><div class="meter"><div id="bar"></div></div>
-<h2 tabindex="-1" id="heading"></h2><p id="prompt"></p><pre id="program"></pre>
-<fieldset id="fields" class="choices" aria-labelledby="heading"></fieldset>
-<label class="choice"><input id="skip" type="checkbox">Je ne sais pas</label>
-<p id="error" role="alert" style="color:#9e342b"></p>
-<div class="qactions"><button id="prev" class="secondary">Précédent</button><button id="next">Suivant</button></div>
+<aside class="ticket" aria-label="Demande du cinéma">
+<strong>Le cinéma des Alpes · Séance de 20 h</strong>
+<p>« Il nous reste 10 places. Pour chaque demande, indiquez le montant à payer ou expliquez pourquoi la réservation est impossible. »</p>
+<div class="line"><span>Plein tarif <b>9 €</b></span><span>Tarif étudiant <b>6 €</b></span><span>Places disponibles <b>10</b></span></div>
+</aside>
+<div id="progress"></div><div id="steps" aria-hidden="true"></div>
+<form id="tp" class="panel" autocomplete="off">
+<noscript>Activez JavaScript dans votre navigateur pour utiliser le simulateur.</noscript>
+<section>
+<h2 tabindex="-1">1. Comment feriez-vous au guichet ?</h2>
+<p>Un groupe demande trois places au tarif étudiant. Imaginez que vous êtes à la caisse. Écrivez ce que vous feriez, dans l’ordre, avec vos propres mots. Vous n’avez aucune ligne de code à écrire.</p>
+<p>Une commande porte sur un seul tarif et sur un nombre entier de places. Il faut réserver au moins une place. Chaque demande est indépendante et démarre avec 10 places disponibles.</p>
+<label>Quelles informations devez-vous connaître avant de répondre ?<textarea id="besoin" rows="2" maxlength="800" required></textarea></label>
+<label>Que vérifiez-vous avant de calculer le prix ? Que dites-vous si la demande est impossible ?<textarea id="regle" rows="3" maxlength="800" required></textarea></label>
+<label>Pour ces trois places, quel calcul faites-vous et qu’annoncez-vous au groupe ?<textarea id="calcul" rows="2" maxlength="800" required></textarea></label>
+<details><summary>Besoin d’un point de départ ?</summary><p>Imaginez maintenant que le groupe demande 12 places. Quelle information change votre réponse ?</p></details>
+<p class="hint">En cas de blocage, indiquez ce qui vous manque. Votre première idée sera conservée dans le bilan. Les réponses ne sont pas envoyées. Elles restent sur cette page jusqu’à son actualisation ou sa fermeture.</p>
 </section>
-<section class="panel" id="result" hidden><h2 tabindex="-1" id="score"></h2>
-<p>Ouvrez chaque exercice pour comparer votre réponse au corrigé.</p><div id="review"></div>
-<p class="muted">Le fichier JSON contient vos réponses et vos points par exercice, sans votre nom. Si votre enseignant vous le demande, renommez-le avec votre nom avant de le lui remettre.</p>
-<div class="actions"><button id="save">Télécharger mon bilan JSON</button><a class="button secondary" href="nuxy.html">Préparer mon compte Nuxy</a></div>
-</section></main>
-<footer class="wrap"><a href="index.html">Accueil</a> · <a href="diagnostic.html">Diagnostic 1</a></footer>
+<section hidden>
+<h2 tabindex="-1">2. De quelles données a-t-on besoin ?</h2>
+<p>Pour chaque donnée, précisez son origine et son type. Le client indique le nombre de places et coche ou non la case « Tarif étudiant ». Les prix sont exprimés en euros entiers.</p>
+<div id="data"></div>
+<details><summary>Que signifie « origine » ?</summary><p>Une saisie vient du client. Une donnée connue est déjà fournie par le cinéma. Un résultat est produit par l’application.</p></details>
+</section>
+<section hidden>
+<h2 tabindex="-1">3. Préparer les instructions</h2>
+<p>Le client a saisi sa demande. Utilisez les boutons ↑ et ↓ pour remettre les quatre actions dans l’ordre. Le cinéma demande de contrôler les places avant de déterminer le prix.</p>
+<ol id="order"></ol>
+<p class="hint">Vérifiez votre ordre en imaginant une demande de 11 places. À quelle action devez-vous vous arrêter ?</p>
+<label>Donnez à un camarade la règle pour choisir le prix d’une place. Utilisez les mots « si » et « sinon ».<textarea id="choix" rows="3" required maxlength="800"></textarea></label>
+</section>
+<section hidden>
+<h2 tabindex="-1">4. Prévoir le résultat, puis le vérifier</h2>
+<p>Pour chaque demande, prévoyez la réponse du guichet. Sélectionnez un montant ou un refus. Le simulateur sera disponible après la validation de vos quatre prévisions.</p>
+<div id="cases"></div>
+<label>Pourquoi tester à la fois 10 et 11 places ?<textarea id="limite" rows="2" maxlength="800" required></textarea></label>
+<button type="button" id="check">Valider mes prévisions et tester</button>
+<div id="lab" hidden>
+<h3>Simulateur du guichet</h3>
+<p>Testez une autre demande en modifiant la quantité ou le tarif. Le nombre de places disponibles revient à 10 pour chaque essai.</p>
+<div class="line"><label>Nombre de places <input class="num" id="qty" type="number" step="1" value="3"></label>
+<label><input type="checkbox" id="student" checked> Tarif étudiant</label></div>
+<output id="sim" aria-live="polite"></output>
+<label>Décrivez un essai et expliquez pourquoi le résultat confirme ou modifie votre raisonnement.<textarea id="essai" rows="3" maxlength="800" required disabled></textarea></label>
+<details><summary>Si vous avez terminé en avance</summary><p>Imaginez une réservation mêlant deux tarifs. Quelles informations faudrait-il demander et quelle quantité comparer aux places disponibles ?</p><label>Votre proposition (facultatif)<textarea id="bonus" rows="2" maxlength="800"></textarea></label></details>
+</div>
+</section>
+<section hidden>
+<h2 tabindex="-1">5. Identifier deux erreurs</h2>
+<p>Un collègue a réalisé une première version du guichet. Deux clients signalent une erreur. Pour chaque cas, choisissez la correction puis le test qui permet de la vérifier.</p>
+<div id="bugs"></div>
+<label>Relisez votre première idée. Que préciseriez-vous pour qu’un autre développeur puisse réaliser la billetterie ?<textarea id="fin" required rows="3" maxlength="800"></textarea></label>
+</section>
+<div id="initial" hidden class="note"></div>
+<p id="err" role="alert"></p>
+<div class="actions"><button type="button" id="prev" class="secondary">Précédent</button><button type="button" id="next">Continuer</button></div>
+</form>
+<section id="report" hidden class="panel"><h2 id="score" tabindex="-1"></h2>
+<p>Ce repère sur 20 concerne uniquement les réponses à choix et l’ordre des actions. Vos explications sont à discuter avec l’enseignant. Ouvrez chaque rubrique pour lire la correction.</p>
+<div id="correction"></div><h3>Votre raisonnement</h3><div id="writing"></div>
+<p>Téléchargez votre bilan avant de quitter la page. Il contient vos réponses et vos explications. Aucun envoi automatique. Ajoutez votre nom au fichier si votre enseignant vous le demande.</p>
+<div class="actions"><button id="save">Télécharger le bilan JSON</button><button class="secondary" id="print">Imprimer</button><a class="button secondary" href="nuxy.html">Préparer mon compte Nuxy</a></div>
+</section></main><footer class="wrap"><a href="index.html">Accueil</a> · Activité individuelle non notée</footer>
 <script>
 'use strict';
-const exercises = [
-["Choisir un type de donnée","Une billetterie enregistre les informations suivantes. Choisissez le type le plus adapté à chaque usage. Un type peut servir plusieurs fois.","",[["Code du billet « 0075 » à conserver tel quel",0],["Nombre de places réservées",1],["Prix unitaire de 8,50 € utilisé dans les calculs",2],["Billet déjà utilisé (vrai ou faux)",3]],"Le code est du texte pour garder les zéros. On compte les places avec un entier. Le prix peut avoir des décimales. Le dernier champ ne prend que deux valeurs."],
-["Calculer le montant d’une commande","Trois billets coûtent 8 € chacun. Les frais de dossier s’appliquent une seule fois à la commande. Le signe = affecte une valeur et * indique une multiplication.","prix = 8\nquantite = 3\nfrais = 2\nsousTotal = prix * quantite\ntotal = sousTotal + frais",[["Sous-total en euros",24],["Total à payer en euros",26]],"Les trois billets coûtent 3 × 8 = 24 €. On ajoute ensuite les 2 € de frais, soit 26 €."],
-["Appliquer une remise","Une remise de 5 € est accordée dès 40 € d’achat, 40 € compris. Complétez la condition du if (« si »), puis calculez le montant à payer pour un achat de 40 €.","montant = 40\nSI montant … 40 ALORS\n  montant = montant - 5\nFIN SI\nAFFICHER montant",[["Signe à placer entre montant et 40",">=",[">",">=","\u003c","\u003c="]],["Montant affiché en euros",35]],"Le signe >= signifie « supérieur ou égal à ». Le seuil est atteint, donc on retire 5 € à 40 €."],
-["Autoriser une connexion","Le programme vérifie le compte, le mot de passe et le code de secours. Les parenthèses regroupent les deux moyens de se connecter. Cochez toutes les personnes qui peuvent entrer. Chaque bonne sélection vaut un point et chaque erreur retire un point, avec un minimum de zéro.","SI compteActif ET (motDePasseCorrect OU codeValide) ALORS\n  AFFICHER \"Accès autorisé\"\nSINON\n  AFFICHER \"Accès refusé\"\nFIN SI",[["Ana · compte actif, mot de passe correct, code invalide",true],["Léo · compte inactif, mot de passe correct, code valide",false],["Inès · compte actif, mot de passe incorrect, code valide",true],["Sam · compte actif, mot de passe incorrect, code invalide",false]],"Le compte doit être actif. Ana utilise son mot de passe et Inès son code. Le compte de Léo est inactif. Sam ne fournit aucun des deux justificatifs valides."],
-["Suivre une boucle for","La caisse contient 5 € au départ. À chaque tour de la boucle for (« pour »), on ajoute le double de i. Le premier tour est déjà rempli. Complétez la colonne de droite.","caisse = 5\nPOUR i DE 1 À 4 INCLUS\n  caisse = caisse + 2 * i\nFIN POUR",[["Après le tour 2",11],["Après le tour 3",17],["Après le tour 4",25]],"La caisse conserve son montant entre deux tours. À partir de 7 €, on ajoute successivement 4 €, 6 € et 8 €."],
-["Repérer une boucle infinie","Une boucle while (« tant que ») recommence si sa condition est encore vraie. Que se passe-t-il ici ?","places = 3\nTANT QUE places > 0\n  AFFICHER \"Billet imprimé\"\n  places = places + 1\nFIN TANT QUE",[["Sélectionnez une seule réponse.","Le message se répète indéfiniment.",["Le message apparaît trois fois.","Le message se répète indéfiniment.","Le message ne s’affiche jamais."]]],"Le nombre de places passe de 3 à 4, puis à 5 et continue d’augmenter. Il reste positif. Il faudrait retirer 1 à chaque tour pour arrêter la boucle après trois billets."],
-["Lire un tableau de notes","La première case a pour indice 0. Ainsi, notes[0] vaut 14. Le programme corrige une note puis calcule une moyenne. Le signe / indique une division.","notes = [14, 8, 16, 10]\nnotes[1] = notes[1] + 2\nmoyenne = (notes[1] + notes[2]) / 2",[["Nouvelle valeur de notes[1]",10],["Valeur de moyenne",13]],"La deuxième case passe de 8 à 10. La troisième contient 16. Leur moyenne vaut (10 + 16) / 2, soit 13."],
-["Compléter une fonction","La fonction reste doit renvoyer le nombre de places encore libres. Complétez son calcul, puis indiquez ce que le programme affiche.","FONCTION reste(capacite, vendues)\n  RENVOYER …\nFIN FONCTION\n\nlibres = reste(30, 12)\nAFFICHER libres",[["Expression à placer après RENVOYER","capacite - vendues",["vendues - capacite","capacite + vendues","capacite - vendues"]],["Nombre affiché",18]],"Lors de l’appel de la fonction, capacite reçoit 30 et vendues reçoit 12. Il reste 30 − 12 = 18 places."],
-["Trouver et corriger une erreur","Le programme doit calculer le prix de quatre billets à 6 € et ajouter 3 € de frais pour toute la commande. Sélectionnez la ligne erronée, puis sa correction.","1   prix = 6\n2   quantite = 4\n3   frais = 3\n4   billets = prix * quantite\n5   total = billets + frais * quantite\n6   AFFICHER total",[["Ligne à corriger","5",["1","2","3","4","5","6"]],["Instruction corrigée","total = billets + frais",["billets = prix + quantite","total = billets + frais","total = (billets + frais) * quantite"]]],"La ligne 5 facture quatre fois les frais. Le bon total est 6 × 4 + 3 = 27 €, au lieu de 36 €."]
+const $=id=>document.getElementById(id);
+const sections=Array.from(document.querySelectorAll('#tp section'));
+const node=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const names={besoin:'Informations nécessaires',regle:'Contrôles prévus',calcul:'Calcul initial',choix:'Choix du tarif',limite:'Cas limites',essai:'Essai libre',bonus:'Tarifs mixtes',fin:'Précisions après les tests'};
+const fields=Object.keys(names);
+const groups=['Données','Ordre des actions','Prévisions','Correction des erreurs'];
+const prompts=[];
+function select(box,label,options,answer,group){
+  const line=node('label',label),s=node('select');
+  s.required=true;
+  s.add(new Option('Choisir…',''));
+  for(const option of [...options,'Je ne sais pas'])s.add(new Option(option,option));
+  line.append(s);box.append(line);prompts.push({label,answer,group,s});
+  return s;
+}
+const roles=['Saisie du client','Donnée connue du cinéma','Résultat calculé'];
+const types=['Entier (integer)','Booléen (boolean)','Chaîne de caractères (string)','Réel (real)'];
+for(const [title,role,type] of [['Nombre de places demandé',0,0],['Case « Tarif étudiant » cochée ou non',0,1],['Nombre de places disponibles',1,0],['Montant total en euros entiers',2,0]]){
+  const box=node('div','','box'),pair=node('div','','pair');
+  box.append(node('b',title),pair);$('data').append(box);
+  select(pair,'Origine',roles,roles[role],0);prompts.at(-1).label=title+' · origine';
+  select(pair,'Type',types,types[type],0);prompts.at(-1).label=title+' · type';
+}
+const actions=['Si la quantité est inférieure à 1 ou dépasse les places disponibles, expliquer le refus et arrêter le traitement.','Choisir le prix unitaire selon le tarif demandé.','Multiplier la quantité par le prix unitaire.','Afficher le montant obtenu.'];
+const order=[2,3,1,0];
+function reorder(){
+  $('order').replaceChildren();
+  order.forEach((v,i)=>{
+    const row=node('li','','line box');row.append(node('b',(i+1)+'. '+actions[v]));
+    for(const delta of [-1,1]){
+      const btn=node('button',delta<0?'↑':'↓','secondary');
+      btn.type='button';btn.disabled=order[i+delta]===undefined;
+      btn.setAttribute('aria-label',(delta<0?'Monter':'Descendre')+' · '+actions[v]);
+      btn.onclick=()=>{
+        const j=i+delta;[order[i],order[j]]=[order[j],order[i]];reorder();
+        const buttons=$('order').children[j].querySelectorAll('button');
+        const target=buttons[delta<0?0:1];(target.disabled?buttons[delta<0?1:0]:target).focus();
+      };
+      row.append(btn);
+    }
+    $('order').append(row);
+  });
+}
+reorder();
+function result(n,student){
+  if(!Number.isSafeInteger(n))return 'Saisissez un nombre entier.';
+  if(n<1)return 'Refus · au moins une place est nécessaire';
+  if(n>10)return 'Refus · places insuffisantes';
+  return n*(student?6:9)+' €';
+}
+const tests=[[0,false],[3,true],[10,false],[11,true]];
+const predictions=tests.map(([n,student])=>{
+  const box=node('div','','box');$('cases').append(box);
+  const title=n+' place'+(n>1?'s':'')+' · '+(student?'tarif étudiant':'plein tarif');
+  const input=select(box,title,['0 €','18 €','27 €','60 €','66 €','90 €',result(0,false),result(11,false)],result(n,student),2);
+  const feedback=node('p');feedback.hidden=true;box.append(feedback);
+  return {input,feedback,n,student};
+});
+const faults=[
+  ['A. Il reste 10 places. Une demande de 10 places au plein tarif est refusée.','SI quantite >= disponibles ALORS refuser',
+   ['Refuser si quantite > disponibles','Refuser uniquement si la quantité égale les disponibilités','Refuser si quantite < disponibles'],0,
+   ['9 places acceptées','10 places acceptées et 11 refusées','12 places refusées'],1],
+  ['B. Pour 3 places au tarif étudiant, la caisse affiche 6 €. Le prix unitaire est correct.','total = prixUnitaire',
+   ['total = quantite + prixUnitaire','total = prixUnitaire','total = quantite * prixUnitaire'],2,
+   ['1 place étudiante coûte 6 €','3 places étudiantes coûtent 18 €','1 place au plein tarif coûte 9 €'],1]
 ];
+for(const [title,code,fixes,f,checks,c] of faults){
+  const box=node('div','','box');box.append(node('b',title),node('pre',code));$('bugs').append(box);
+  select(box,'Correction',fixes,fixes[f],3);prompts.at(-1).label=title+' · correction';
+  select(box,'Test qui révèle la différence entre les deux versions',checks,checks[c],3);prompts.at(-1).label=title+' · test';
+}
+function simulate(event){
+  const n=$('qty').valueAsNumber,student=$('student').checked,answer=result(n,student);
+  if(event && Number.isSafeInteger(n) && (n!==3||!student))tried=true;
+  $('sim').textContent=answer.endsWith('€')?n+' × '+(student?6:9)+' € = '+answer:answer;
+}
+$('qty').oninput=$('student').onchange=simulate;
+let tried=false;
+let step=0,checked=false,first=null;
+function requireField(el){
+  if(!el.value.trim()){
+    $('err').textContent='Complétez le champ indiqué ou précisez votre difficulté.';
+    el.focus();return false;
+  }
+  return true;
+}
+$('check').onclick=()=>{
+  if(checked||!predictions.every(p=>requireField(p.input))||!requireField($('limite')))return;
+  checked=true;$('err').textContent='';
+  for(const p of predictions){
+    p.input.disabled=true;
+    const expected=result(p.n,p.student);
+    p.feedback.textContent=(p.input.value===expected?'Prévision confirmée · ':'Résultat du guichet · ')+expected;
+    p.feedback.hidden=false;
+  }
+  $('limite').readOnly=true;$('check').hidden=true;$('lab').hidden=false;
+  $('essai').disabled=false;simulate();$('qty').focus();
+};
+const labels=['Analyser','Décrire les données','Organiser','Tester','Corriger'];
+function draw(){
+  $('err').textContent='';
+  $('progress').textContent='Étape '+(step+1)+' sur 5 · '+labels[step];
+  $('steps').replaceChildren(...labels.map((_,i)=>node('span','',i<step?'done':i===step?'active':'')));
+  sections.forEach((s,i)=>s.hidden=i!==step);
+  $('prev').hidden=step===0;
+  $('next').textContent=step===4?'Terminer et voir mon bilan':'Continuer';
+  $('initial').hidden=step!==4;
+  if(step===4){
+    $('initial').replaceChildren(node('strong','Votre première idée'),...Object.values(first).map(t=>node('p',t)));
+    $('fin').parentElement.before($('initial'));
+  }
+  sections[step].querySelector('h2').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+}
+$('tp').onsubmit=e=>e.preventDefault();
+$('prev').onclick=()=>{if(step>0){step--;draw()}};
+$('next').onclick=()=>{
+  if(step===3&&!checked){$('err').textContent='Validez d’abord vos prévisions avec le bouton de test.';$('check').focus();return}
+  if(step===3&&!tried){$('err').textContent='Modifiez la quantité ou le tarif pour faire un essai dans le simulateur.';$('qty').focus();return}
+  for(const el of sections[step].querySelectorAll('[required]'))if(!requireField(el))return;
+  if(step===0&&!first)first=Object.fromEntries(fields.slice(0,3).map(id=>[id,$(id).value]));
+  if(step===4)finish();else{step++;draw()}
+};
+function grade(){
+  const rows=prompts.map(p=>({groupe:groups[p.group],question:p.label,reponse:p.s.value,attendu:p.answer,juste:p.s.value===p.answer}));
+  order.forEach((v,i)=>rows.push({groupe:groups[1],question:'Action '+(i+1),reponse:actions[v],attendu:actions[i],juste:v===i}));
+  return {diagnostic:'mini-tp-billetterie',total:rows.filter(r=>r.juste).length,max:20,details:rows,premiereIdee:first,explications:Object.fromEntries(fields.map(id=>[names[id],$(id).value.trim()]))};
+}
+function finish(){
+  const report=grade();
+  $('tp').hidden=true;$('steps').hidden=true;$('progress').hidden=true;$('report').hidden=false;
+  $('score').textContent='Votre bilan de conception · '+report.total+' / 20';
+  const tips=[
+    'Le client choisit la quantité et le tarif. Le cinéma fournit les disponibilités. Le montant vient du calcul. Ici les prix sont en euros entiers.',
+    'On évite de calculer un prix pour une demande impossible. Puis on choisit le tarif, on calcule le montant et on l’affiche.',
+    'Zéro place est interdit. On peut vendre les dix dernières places. La onzième dépasse la capacité.',
+    'Un bon test distingue la version erronée de la version corrigée. Un billet seul ne révèle pas l’oubli de la multiplication.'
+  ];
+  groups.forEach((g,i)=>{
+    const rows=report.details.filter(r=>r.groupe===g);
+    const card=node('details');
+    card.append(node('summary',g+' · '+rows.filter(r=>r.juste).length+' / '+rows.length));
+    for(const r of rows)card.append(node('p',r.question+' — '+r.reponse+(r.juste?' ✓':' · Réponse attendue : '+r.attendu)));
+    card.append(node('p',tips[i],'note'));$('correction').append(card);
+  });
+  const start=node('details');start.append(node('summary','Première formulation'),...Object.values(first).map(t=>node('p',t)));$('writing').append(start);
+  for(const [label,text] of Object.entries(report.explications))if(text)$('writing').append(node('b',label),node('p',text));
+  $('save').onclick=()=>downloadReport(report);
+  $('print').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print()};
+  $('score').focus({preventScroll:true});window.scrollTo(0,0);
+}
 function downloadReport(report){
   const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
   const link=document.createElement('a');
@@ -59,130 +256,5 @@ function downloadReport(report){
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-const $=id=>document.getElementById(id);
-const types=['Chaîne de caractères (string)','Entier (integer)','Réel (real)','Booléen (boolean)'];
-const points=[4,2,2,2,3,1,2,2,2];
-const states=exercises.map((e,i)=>({skip:false,values:e[3].map(()=>i===3?false:'')}));
-let current=0;
-function element(tag,text='',cls=''){
-  const node=document.createElement(tag);
-  node.textContent=text;
-  node.className=cls;
-  return node;
-}
-function focusTitle(id){
-  $(id).focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'instant'});
-}
-function draw(){
-  const [title,question,code,items]=exercises[current],state=states[current];
-  $('progress').textContent='Exercice '+(current+1)+' sur 9';
-  $('bar').style.width=(current+1)*100/9+'%';
-  $('heading').textContent=title;
-  $('prompt').textContent=question;
-  $('program').hidden=!code;
-  $('program').textContent=code;
-  $('fields').replaceChildren();
-  $('error').textContent='';
-  $('skip').checked=state.skip;
-  $('fields').disabled=state.skip;
-  let body;
-  if(current===4){
-    const table=element('table','','report');
-    const head=table.createTHead().insertRow();
-    head.append(element('th','Tour (i)'),element('th','Caisse après le tour (€)'));
-    body=table.createTBody();
-    body.insertRow().append(element('td','1'),element('td','7 = 5 + 2 × 1'));
-    $('fields').append(table);
-  }
-  items.forEach(([label,expected,options],j)=>{
-    if(current===5){
-      $('fields').append(element('strong',label));
-      for(const value of options){
-        const row=element('label','','choice'),input=element('input');
-        input.type='radio';input.name='loop';input.checked=state.values[j]===value;
-        input.onchange=()=>state.values[j]=value;
-        row.append(input,value);$('fields').append(row);
-      }
-      return;
-    }
-    const row=element('label',label,'choice line');
-    let input;
-    if(current===3){
-      input=element('input');input.type='checkbox';input.checked=state.values[j];
-      input.onchange=()=>state.values[j]=input.checked;
-      row.className='choice';row.prepend(input);
-    }else{
-      if(current===0||options){
-        input=element('select');
-        input.add(new Option('Choisir…',''));
-        for(const value of (current===0?types:options)) input.add(new Option(value,value));
-      }else{
-        input=element('input','','num');input.inputMode='decimal';input.maxLength=10;
-      }
-      input.value=state.values[j];
-      input.oninput=input.onchange=()=>state.values[j]=input.value.trim();
-      row.append(input);
-    }
-    if(body){
-      input.setAttribute('aria-label',label);
-      const cell=element('td');cell.append(input);
-      body.insertRow().append(element('td',String(j+2)),cell);
-    }else $('fields').append(row);
-  });
-  $('prev').disabled=current===0;
-  $('next').textContent=current===8?'Valider et voir mon bilan':'Suivant';
-  focusTitle('heading');
-}
-function grade(i,state){
-  const [title,,,items,explanation]=exercises[i];
-  const answers=items.map(([label,expected],j)=>{
-    const target=i===0?types[expected]:expected;
-    const value=state.skip?null:state.values[j];
-    const correct=!state.skip && (typeof target==='number'?Number(String(value).replace(',','.'))===target:value===target);
-    return {label,value,target,correct};
-  });
-  const count=answers.filter(a=>a.correct).length;
-  // Pour la connexion, les deux bons choix sont requis et chaque intrus annule un bon choix.
-  const earned=i===3?Math.max(0,answers.reduce((score,a)=>score+(a.value?(a.correct?1:-1):0),0)):count;
-  return {title,earned,max:points[i],skipped:state.skip,answers,explanation};
-}
-function display(v){return v===null?'Je ne sais pas':v===true?'coché':v===false?'non coché':String(v)}
-function finish(){
-  const results=states.map((s,i)=>grade(i,s));
-  const total=results.reduce((n,r)=>n+r.earned,0);
-  $('score').textContent='Diagnostic 2 · '+total+' / 20';
-  results.forEach((r,i)=>{
-    const item=element('details');
-    item.append(element('summary',(i+1)+' · '+r.title+' — '+r.earned+' / '+r.max+(r.skipped?' · Je ne sais pas':'')));
-    item.append(element('p',exercises[i][1]));
-    if(exercises[i][2])item.append(element('pre',exercises[i][2]));
-    for(const a of r.answers){
-      item.append(element('p',a.label+' — '+display(a.value)+(a.correct?' ✓':' · Réponse attendue : '+display(a.target))));
-    }
-    item.append(element('p',r.explanation,'note'));
-    $('review').append(item);
-  });
-  $('save').onclick=()=>downloadReport({diagnostic:'diagnostic-2',total,max:20,exercices:results.map(r=>({titre:r.title,points:r.earned,max:r.max,incertain:r.skipped,reponses:r.answers.map(a=>({champ:a.label,valeur:a.value,juste:a.correct}))}))});
-  $('work').hidden=true;$('result').hidden=false;focusTitle('score');
-}
-$('begin').onclick=()=>{$('intro').hidden=true;$('work').hidden=false;draw()};
-$('skip').onchange=()=>{
-  states[current].skip=$('skip').checked;
-  $('fields').disabled=$('skip').checked;
-  $('error').textContent='';
-};
-$('prev').onclick=()=>{if(current>0){current--;draw()}};
-$('next').onclick=()=>{
-  const {skip,values}=states[current];
-  if(!skip){
-    if(values.includes('')||(current===3&&!values.some(Boolean))){
-      $('error').textContent='Complétez la réponse ou choisissez « Je ne sais pas ».';return;
-    }
-    if(values.some((v,j)=>current!==0&&typeof exercises[current][3][j][1]==='number'&&!/^-?\d+([.,]\d+)?$/.test(v))){
-      $('error').textContent='Saisissez un nombre sans unité dans chaque case numérique.';return;
-    }
-  }
-  if(current===8)finish();else{current++;draw()}
-};
+draw();
 </script></body></html>
