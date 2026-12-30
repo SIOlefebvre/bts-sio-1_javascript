@@ -2,15 +2,15 @@
 (() => {
   // Les bonnes réponses ne servent qu'au mode d'entraînement local.
   // Lorsque l'API Alwaysdata est activée, le serveur calcule lui-même les résultats.
-  // Thème, question, choix A à C, clé, explication, pseudo-code éventuel.
+  // Thème, question, choix A à C, clé, explication, instructions éventuelles, quatrième choix éventuel.
   const data = [
-    ["Types","En pseudo-code, quel est le type de la valeur 25 ?","Chaîne de caractères","Entier","Booléen","B","25 s’écrit sans guillemets ni partie décimale. Dans ce pseudo-code, c’est un entier.",""],
-    ["Types","De quel type est la valeur \"25\" ?","Chaîne de caractères","Entier","Booléen","A","Les guillemets indiquent que les deux chiffres sont du texte.",""],
-    ["Types","De quel type sont les valeurs true (vrai) et false (faux) ?","Entier","Chaîne de caractères","Booléen","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.",""],
-    ["Types","Une application calcule la moyenne de plusieurs notes. Quel type permet de conserver une moyenne de 12,5 et de l’utiliser dans un calcul ?","Entier","Chaîne de caractères","Réel","C","Dans ce pseudo-code, le type réel permet de représenter des nombres avec une partie décimale.",""],
-    ["Types","Un badge porte le code 0042. Quel type choisir pour conserver les quatre caractères, y compris les deux zéros au début ?","Entier","Réel","Chaîne de caractères","C","La chaîne \"0042\" conserve les quatre caractères. Si l’on stocke seulement l’entier 42, on perd l’information sur les zéros initiaux.",""],
+    ["Types","25","Chaîne de caractères","Entier","Booléen","B","25 est un nombre entier écrit sans guillemets.","","Réel"],
+    ["Types","\"25\"","Chaîne de caractères","Entier","Réel","A","Les guillemets indiquent que les deux chiffres sont du texte.","","Booléen"],
+    ["Types","true (vrai) ou false (faux)","Entier","Chaîne de caractères","Booléen","C","Un booléen ne peut prendre que deux valeurs, vrai ou faux.","","Réel"],
+    ["Types","12,5","Entier","Chaîne de caractères","Réel","C","12,5 a une partie décimale non nulle. On utilise ici le type réel.","","Booléen"],
+    ["Types","\"0042\"","Entier","Réel","Chaîne de caractères","C","Les guillemets permettent de conserver le code du badge tel quel, avec les deux zéros au début.","","Booléen"],
     ["Variables","Comment appelle-t-on l’opération qui consiste à donner une valeur à une variable ?","Une comparaison","Une affectation","Une déclaration de type","B","Une affectation enregistre une valeur dans une variable. Une comparaison produit un résultat vrai ou faux.",""],
-    ["Variables","Dans ce pseudo-code, ← se lit « reçoit ». Que vaut stock après ces deux instructions ?","3","12","9","C","On utilise la valeur actuelle de stock, soit 12. On calcule 12 − 3 puis on enregistre 9 dans stock.","stock ← 12\nstock ← stock − 3"],
+    ["Variables","La flèche ← se lit « reçoit ». Que vaut stock après ces deux instructions ?","3","12","9","C","On utilise la valeur actuelle de stock, soit 12. On calcule 12 − 3 puis on enregistre 9 dans stock.","stock ← 12\nstock ← stock − 3"],
     ["Variables","Chaque billet coûte 8 €. Que vaut total à la fin de ces instructions ?","24","32","4","A","Le calcul de total utilise la quantité 3. Modifier ensuite la quantité ne relance pas le calcul.","quantite ← 3\ntotal ← 8 × quantite\nquantite ← 4"],
     ["Conditions","À quoi sert la structure SI … ALORS … SINON ?","À répéter une instruction tant qu’un test est vrai","À choisir entre deux actions selon le résultat d’un test","À exécuter les deux actions l’une après l’autre","B","Si le test est vrai, seule la première branche est exécutée. Sinon, seule la seconde est exécutée.",""],
     ["Conditions","La livraison est gratuite à partir de 50 € d’achat, 50 € compris. Quelle condition faut-il tester pour accorder la gratuité ?","montant > 50","montant = 50","montant ≥ 50","C","Le signe ≥ inclut 50 et tous les montants supérieurs.",""],
@@ -47,12 +47,12 @@
       item.style.margin='0.8rem 0';
       const heading=document.createElement('summary');
       heading.style.cursor='pointer';
-      heading.textContent=(i+1)+' · '+d[0]+' — '+(answer==='NSP'?'Je ne sais pas':answer===d[5]?'Réponse juste':'À revoir');
+      heading.textContent=(i<5?'1 · '+d[1]:(i-3)+' · '+d[0])+' — '+(answer==='NSP'?'Je ne sais pas':answer===d[5]?'Réponse juste':'À revoir');
       const question=document.createElement('div');
-      promptBlock(question,d);
+      if(i>=5)promptBlock(question,d);
       const feedback=document.createElement('div');
       feedback.className='note';
-      feedback.textContent=(answer===d[5]?'':('Votre réponse : '+(answer==='NSP'?'Je ne sais pas':d[2+choices.indexOf(answer)])+'\n'))+
+      feedback.textContent=(answer===d[5]?'':('Votre réponse : '+(answer==='NSP'?'Je ne sais pas':answer==='D'?d[8]:d[2+choices.indexOf(answer)])+'\n'))+
         'Bonne réponse : '+d[2+choices.indexOf(d[5])]+'\n'+d[6];
       feedback.style.whiteSpace='pre-line';
       item.append(heading,question,feedback);
@@ -73,14 +73,48 @@
     for (const section of ['start','quiz','result']) $(section).classList.toggle('hidden', section !== id);
     window.scrollTo({top:0,behavior:'instant'});
   }
+  const types=['Entier','Réel','Chaîne de caractères','Booléen'];
+  function matchTypes(){
+    $('question').textContent='Associez chaque valeur à son type. Un même type peut servir plusieurs fois.';
+    data.slice(0,5).forEach((row,i)=>{
+      const id='q0'+(i+1);
+      const label=document.createElement('label');
+      label.className='choice';
+      label.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap';
+      const value=document.createElement('code');
+      value.style.cssText='font-size:1.05rem;font-weight:700;color:#18344c;flex:1 1 270px';
+      value.textContent=row[1];
+      const select=document.createElement('select');
+      select.style.cssText='font:inherit;padding:6px;border:1px solid #879bab;border-radius:6px;color:#18344c;background:white;width:16rem;max-width:100%';
+      select.setAttribute('aria-label','Type de '+row[1]);
+      select.add(new Option('Choisir un type…',''));
+      // Le serveur historique accepte uniquement A, B, C et NSP.
+      for(const type of types){
+        const index=row.slice(2,5).indexOf(type);
+        if(api && index<0)continue;
+        select.add(new Option(type,index<0?'D':choices[index]));
+      }
+      select.add(new Option('Je ne sais pas','NSP'));
+      select.value=answers[id]||'';
+      select.addEventListener('change',()=>{
+        answers[id]=select.value;
+        $('next').disabled=!data.slice(0,5).every((_,j)=>answers['q0'+(j+1)]);
+      });
+      label.append(value,select);
+      $('options').append(label);
+    });
+    $('next').disabled=!data.slice(0,5).every((_,j)=>answers['q0'+(j+1)]);
+  }
   function render() {
     const d = data[current], id = 'q'+String(current+1).padStart(2,'0');
-    $('progress').textContent = 'Question '+(current+1)+' sur '+data.length;
-    $('bar').style.width = ((current+1)/data.length*100)+'%';
+    $('progress').textContent = 'Étape '+(current===0?1:current-3)+' sur '+(data.length-4);
+    $('bar').style.width = ((current===0?1:current-3)/(data.length-4)*100)+'%';
     $('topic').textContent=d[0];
     promptBlock($('question'),d);
     $('options').replaceChildren();
-    [...choices,'NSP'].forEach((value,i) => {
+    $('next').disabled=false;
+    if(current===0)matchTypes();
+    else [...choices,'NSP'].forEach((value,i) => {
       const lab=document.createElement('label');
       lab.className='choice';
       const inp=document.createElement('input');
@@ -99,9 +133,9 @@
     }
     current=0;render();show('quiz');
   });
-  $('prev').addEventListener('click',()=>{if(current>0){current--;render();}});
+  $('prev').addEventListener('click',()=>{if(current>0){current=current===5?0:current-1;render();}});
   $('next').addEventListener('click',async()=>{
-    if(current<data.length-1){current++;render();return;}
+    if(current<data.length-1){current=current===0?5:current+1;render();return;}
     if(!api){
       const scores={},max={};
       data.forEach((d,i)=>{const id='q'+String(i+1).padStart(2,'0');max[d[0]]=(max[d[0]]||0)+1;scores[d[0]]=(scores[d[0]]||0)+Number((answers[id]||'NSP')===d[5]);});
