@@ -59,10 +59,16 @@ output[data-error=true]{background:#fff0d9;color:#7a400c}
 <p>Imaginez que vous tenez la caisse. Un groupe demande trois places au tarif étudiant. En trois ou quatre phrases, expliquez qui utilise le guichet, ce que cette personne lui demande et la réponse qu’elle attend. Montrez le calcul pour ce groupe.</p>
 <p>Le groupe confirme sa réservation. Combien reste-t-il de places ? Une association demande ensuite 118 places. Que lui répond le guichet et pourquoi ?</p></section>
 <section class="panel"><h2>2. Identification des données</h2>
-<p>Créez un tableau de quatre colonnes dans Writer. Prévoyez une ligne par donnée utile à la réservation. Distinguez ce que le client saisit, ce que le cinéma connaît déjà et ce que le programme doit calculer.</p>
-<div class="columns"><span>Nom de la donnée</span><span>Type</span><span>Rôle</span><span>Exemple de valeur</span></div>
-<p>Dans la colonne « Rôle », précisez ce qui reste fixe pendant la séance et ce qui change après chaque réservation. Distinguez notamment la capacité de la salle et le nombre de places disponibles. Quelles informations faut-il garder pour retrouver une réservation ?</p>
-<details><summary>Un exemple pour comprendre les colonnes</summary><p>Dans une bibliothèque, <code>nombreLivres</code> pourrait être un entier (integer). Il indique combien de livres un lecteur veut emprunter. Une valeur possible est 3.</p><p>Pour la billetterie, pensez aussi au booléen (boolean), qui peut représenter un choix oui ou non.</p></details></section>
+<p>Dans Writer, créez un tableau de <strong>cinq colonnes</strong>. Prévoyez une ligne par donnée utile à la gestion des réservations (variable ou constante).</p>
+<ul><li>La valeur d’une <strong>variable</strong> peut changer pendant l’exécution du programme.</li><li>La valeur d’une <strong>constante</strong> reste fixe pendant l’exécution du programme.</li></ul>
+<p>Reprenez les en-têtes et la première ligne ci-dessous, puis ajoutez les autres données de la billetterie.</p>
+<div class="scroll"><table class="report">
+<thead><tr><th scope="col">Nom de la donnée</th><th scope="col">Variable ou constante ?</th><th scope="col">Type</th><th scope="col">Rôle</th><th scope="col">Exemple de valeur</th></tr></thead>
+<tbody><tr><td><code>nbPlacesDemandees</code></td><td>Variable</td><td>Entier (integer)</td><td>Nombre de places que le client saisit pour son groupe.</td><td>3</td></tr></tbody>
+</table></div>
+<p>Pourquoi est-ce une variable ? Un client peut demander 3 places et le suivant en demander 5. La valeur de <code>nbPlacesDemandees</code> change alors d’une demande à l’autre.</p>
+<details><summary>Comment trouver les autres données ?</summary><p>Que sait déjà le cinéma avant la première réservation ? Que choisit le client en plus du nombre de places ? Que doit calculer le guichet ? Quelles informations faut-il conserver pour retrouver chaque réservation ?</p></details>
+</section>
 <section class="panel"><h2>3. Règles de gestion</h2>
 <p>Écrivez les règles que le cinéma impose au guichet. Utilisez des phrases courtes, par exemple « Si …, alors … ». Précisez quand refuser, quel tarif appliquer et comment obtenir le total.</p>
 <p>Précisez à quel moment le guichet ajoute une ligne au registre. Comment calcule-t-il le nombre de places restantes ? Que se passe-t-il si le groupe prend exactement les dernières places ?</p></section>
