@@ -163,7 +163,12 @@ def limited(c,key,now,limit):
 def process(e,c,headers):
     now=int(time.time())
     method=e['REQUEST_METHOD']
-    path=e.get('PATH_INFO','/')
+    # Certains serveurs WSGI conservent le préfixe du site dans PATH_INFO.
+    path=e.get('PATH_INFO') or '/'
+    if path in ('/api-suivi','/api-suivi/'):
+        path='/'
+    elif path=='/api-suivi/api':
+        path='/api'
     mime=e.get('CONTENT_TYPE','').partition(';')[0]
     def data():
         size=int(e.get('CONTENT_LENGTH') or 0)
@@ -200,7 +205,7 @@ def process(e,c,headers):
         return 403,'Origine refusée'
     params=args(data() if method=='POST' else e.get('QUERY_STRING',''))
     op=params.get('op','') if method=='POST' else ''
-    def redirect(where='./'):
+    def redirect(where='?room=0'):
         headers.append(('Location',where))
         return 303,''
     cookie=SimpleCookie(e.get('HTTP_COOKIE',''))
